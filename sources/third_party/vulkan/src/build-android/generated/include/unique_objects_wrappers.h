@@ -23,7 +23,7 @@
 namespace unique_objects {
 
 // Unique Objects pNext extension handling function
-void *CreateUnwrappedExtensionStructs(layer_data *dev_data, const void *pNext) {
+void *CreateUnwrappedExtensionStructs(const void *pNext) {
     void *cur_pnext = const_cast<void *>(pNext);
     void *head_pnext = NULL;
     void *prev_ext_struct = NULL;
@@ -53,12 +53,12 @@ void *CreateUnwrappedExtensionStructs(layer_data *dev_data, const void *pNext) {
                     safe_struct->initialize(reinterpret_cast<const VkWin32KeyedMutexAcquireReleaseInfoKHR *>(cur_pnext));
                     if (safe_struct->pAcquireSyncs) {
                         for (uint32_t index0 = 0; index0 < safe_struct->acquireCount; ++index0) {
-                            safe_struct->pAcquireSyncs[index0] = Unwrap(dev_data, safe_struct->pAcquireSyncs[index0]);
+                            safe_struct->pAcquireSyncs[index0] = Unwrap(safe_struct->pAcquireSyncs[index0]);
                         }
                     }
                     if (safe_struct->pReleaseSyncs) {
                         for (uint32_t index0 = 0; index0 < safe_struct->releaseCount; ++index0) {
-                            safe_struct->pReleaseSyncs[index0] = Unwrap(dev_data, safe_struct->pReleaseSyncs[index0]);
+                            safe_struct->pReleaseSyncs[index0] = Unwrap(safe_struct->pReleaseSyncs[index0]);
                         }
                     }
                     cur_ext_struct = reinterpret_cast<void *>(safe_struct);
@@ -71,12 +71,12 @@ void *CreateUnwrappedExtensionStructs(layer_data *dev_data, const void *pNext) {
                     safe_struct->initialize(reinterpret_cast<const VkWin32KeyedMutexAcquireReleaseInfoNV *>(cur_pnext));
                     if (safe_struct->pAcquireSyncs) {
                         for (uint32_t index0 = 0; index0 < safe_struct->acquireCount; ++index0) {
-                            safe_struct->pAcquireSyncs[index0] = Unwrap(dev_data, safe_struct->pAcquireSyncs[index0]);
+                            safe_struct->pAcquireSyncs[index0] = Unwrap(safe_struct->pAcquireSyncs[index0]);
                         }
                     }
                     if (safe_struct->pReleaseSyncs) {
                         for (uint32_t index0 = 0; index0 < safe_struct->releaseCount; ++index0) {
-                            safe_struct->pReleaseSyncs[index0] = Unwrap(dev_data, safe_struct->pReleaseSyncs[index0]);
+                            safe_struct->pReleaseSyncs[index0] = Unwrap(safe_struct->pReleaseSyncs[index0]);
                         }
                     }
                     cur_ext_struct = reinterpret_cast<void *>(safe_struct);
@@ -87,10 +87,10 @@ void *CreateUnwrappedExtensionStructs(layer_data *dev_data, const void *pNext) {
                     safe_VkDedicatedAllocationMemoryAllocateInfoNV *safe_struct = new safe_VkDedicatedAllocationMemoryAllocateInfoNV;
                     safe_struct->initialize(reinterpret_cast<const VkDedicatedAllocationMemoryAllocateInfoNV *>(cur_pnext));
                     if (safe_struct->image) {
-                        safe_struct->image = Unwrap(dev_data, safe_struct->image);
+                        safe_struct->image = Unwrap(safe_struct->image);
                     }
                     if (safe_struct->buffer) {
-                        safe_struct->buffer = Unwrap(dev_data, safe_struct->buffer);
+                        safe_struct->buffer = Unwrap(safe_struct->buffer);
                     }
                     cur_ext_struct = reinterpret_cast<void *>(safe_struct);
                 } break;
@@ -129,6 +129,12 @@ void *CreateUnwrappedExtensionStructs(layer_data *dev_data, const void *pNext) {
                     cur_ext_struct = reinterpret_cast<void *>(safe_struct);
                 } break;
 
+            case VK_STRUCTURE_TYPE_IMPORT_MEMORY_HOST_POINTER_INFO_EXT: {
+                    safe_VkImportMemoryHostPointerInfoEXT *safe_struct = new safe_VkImportMemoryHostPointerInfoEXT;
+                    safe_struct->initialize(reinterpret_cast<const VkImportMemoryHostPointerInfoEXT *>(cur_pnext));
+                    cur_ext_struct = reinterpret_cast<void *>(safe_struct);
+                } break;
+
 #ifdef VK_USE_PLATFORM_WIN32_KHR 
             case VK_STRUCTURE_TYPE_IMPORT_MEMORY_WIN32_HANDLE_INFO_KHR: {
                     safe_VkImportMemoryWin32HandleInfoKHR *safe_struct = new safe_VkImportMemoryWin32HandleInfoKHR;
@@ -155,10 +161,10 @@ void *CreateUnwrappedExtensionStructs(layer_data *dev_data, const void *pNext) {
                     safe_VkMemoryDedicatedAllocateInfoKHR *safe_struct = new safe_VkMemoryDedicatedAllocateInfoKHR;
                     safe_struct->initialize(reinterpret_cast<const VkMemoryDedicatedAllocateInfoKHR *>(cur_pnext));
                     if (safe_struct->image) {
-                        safe_struct->image = Unwrap(dev_data, safe_struct->image);
+                        safe_struct->image = Unwrap(safe_struct->image);
                     }
                     if (safe_struct->buffer) {
-                        safe_struct->buffer = Unwrap(dev_data, safe_struct->buffer);
+                        safe_struct->buffer = Unwrap(safe_struct->buffer);
                     }
                     cur_ext_struct = reinterpret_cast<void *>(safe_struct);
                 } break;
@@ -191,7 +197,7 @@ void *CreateUnwrappedExtensionStructs(layer_data *dev_data, const void *pNext) {
                     safe_VkImageSwapchainCreateInfoKHX *safe_struct = new safe_VkImageSwapchainCreateInfoKHX;
                     safe_struct->initialize(reinterpret_cast<const VkImageSwapchainCreateInfoKHX *>(cur_pnext));
                     if (safe_struct->swapchain) {
-                        safe_struct->swapchain = Unwrap(dev_data, safe_struct->swapchain);
+                        safe_struct->swapchain = Unwrap(safe_struct->swapchain);
                     }
                     cur_ext_struct = reinterpret_cast<void *>(safe_struct);
                 } break;
@@ -206,7 +212,7 @@ void *CreateUnwrappedExtensionStructs(layer_data *dev_data, const void *pNext) {
                     safe_VkSamplerYcbcrConversionInfoKHR *safe_struct = new safe_VkSamplerYcbcrConversionInfoKHR;
                     safe_struct->initialize(reinterpret_cast<const VkSamplerYcbcrConversionInfoKHR *>(cur_pnext));
                     if (safe_struct->conversion) {
-                        safe_struct->conversion = Unwrap(dev_data, safe_struct->conversion);
+                        safe_struct->conversion = Unwrap(safe_struct->conversion);
                     }
                     cur_ext_struct = reinterpret_cast<void *>(safe_struct);
                 } break;
@@ -215,7 +221,7 @@ void *CreateUnwrappedExtensionStructs(layer_data *dev_data, const void *pNext) {
                     safe_VkShaderModuleValidationCacheCreateInfoEXT *safe_struct = new safe_VkShaderModuleValidationCacheCreateInfoEXT;
                     safe_struct->initialize(reinterpret_cast<const VkShaderModuleValidationCacheCreateInfoEXT *>(cur_pnext));
                     if (safe_struct->validationCache) {
-                        safe_struct->validationCache = Unwrap(dev_data, safe_struct->validationCache);
+                        safe_struct->validationCache = Unwrap(safe_struct->validationCache);
                     }
                     cur_ext_struct = reinterpret_cast<void *>(safe_struct);
                 } break;
@@ -236,7 +242,7 @@ void *CreateUnwrappedExtensionStructs(layer_data *dev_data, const void *pNext) {
                     safe_VkBindImageMemorySwapchainInfoKHX *safe_struct = new safe_VkBindImageMemorySwapchainInfoKHX;
                     safe_struct->initialize(reinterpret_cast<const VkBindImageMemorySwapchainInfoKHX *>(cur_pnext));
                     if (safe_struct->swapchain) {
-                        safe_struct->swapchain = Unwrap(dev_data, safe_struct->swapchain);
+                        safe_struct->swapchain = Unwrap(safe_struct->swapchain);
                     }
                     cur_ext_struct = reinterpret_cast<void *>(safe_struct);
                 } break;
@@ -343,20 +349,20 @@ VKAPI_ATTR VkResult VKAPI_CALL QueueSubmit(
             local_pSubmits = new safe_VkSubmitInfo[submitCount];
             for (uint32_t index0 = 0; index0 < submitCount; ++index0) {
                 local_pSubmits[index0].initialize(&pSubmits[index0]);
-                local_pSubmits[index0].pNext = CreateUnwrappedExtensionStructs(dev_data, local_pSubmits[index0].pNext);
+                local_pSubmits[index0].pNext = CreateUnwrappedExtensionStructs(local_pSubmits[index0].pNext);
                 if (local_pSubmits[index0].pWaitSemaphores) {
                     for (uint32_t index1 = 0; index1 < local_pSubmits[index0].waitSemaphoreCount; ++index1) {
-                        local_pSubmits[index0].pWaitSemaphores[index1] = Unwrap(dev_data, local_pSubmits[index0].pWaitSemaphores[index1]);
+                        local_pSubmits[index0].pWaitSemaphores[index1] = Unwrap(local_pSubmits[index0].pWaitSemaphores[index1]);
                     }
                 }
                 if (local_pSubmits[index0].pSignalSemaphores) {
                     for (uint32_t index1 = 0; index1 < local_pSubmits[index0].signalSemaphoreCount; ++index1) {
-                        local_pSubmits[index0].pSignalSemaphores[index1] = Unwrap(dev_data, local_pSubmits[index0].pSignalSemaphores[index1]);
+                        local_pSubmits[index0].pSignalSemaphores[index1] = Unwrap(local_pSubmits[index0].pSignalSemaphores[index1]);
                     }
                 }
             }
         }
-        fence = Unwrap(dev_data, fence);
+        fence = Unwrap(fence);
     }
     VkResult result = dev_data->dispatch_table.QueueSubmit(queue, submitCount, (const VkSubmitInfo*)local_pSubmits, fence);
     if (local_pSubmits) {
@@ -380,7 +386,7 @@ VKAPI_ATTR VkResult VKAPI_CALL AllocateMemory(
         std::lock_guard<std::mutex> lock(global_lock);
         if (pAllocateInfo) {
             local_pAllocateInfo = new safe_VkMemoryAllocateInfo(pAllocateInfo);
-            local_pAllocateInfo->pNext = CreateUnwrappedExtensionStructs(dev_data, local_pAllocateInfo->pNext);
+            local_pAllocateInfo->pNext = CreateUnwrappedExtensionStructs(local_pAllocateInfo->pNext);
         }
     }
     VkResult result = dev_data->dispatch_table.AllocateMemory(device, (const VkMemoryAllocateInfo*)local_pAllocateInfo, pAllocator, pMemory);
@@ -390,7 +396,7 @@ VKAPI_ATTR VkResult VKAPI_CALL AllocateMemory(
     }
     if (VK_SUCCESS == result) {
         std::lock_guard<std::mutex> lock(global_lock);
-        *pMemory = WrapNew(dev_data, *pMemory);
+        *pMemory = WrapNew(*pMemory);
     }
     return result;
 }
@@ -403,8 +409,8 @@ VKAPI_ATTR void VKAPI_CALL FreeMemory(
     layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(device), layer_data_map);
     std::unique_lock<std::mutex> lock(global_lock);
     uint64_t memory_id = reinterpret_cast<uint64_t &>(memory);
-    memory = (VkDeviceMemory)dev_data->unique_id_mapping[memory_id];
-    dev_data->unique_id_mapping.erase(memory_id);
+    memory = (VkDeviceMemory)unique_id_mapping[memory_id];
+    unique_id_mapping.erase(memory_id);
     lock.unlock();
     dev_data->dispatch_table.FreeMemory(device, memory, pAllocator);
 
@@ -421,7 +427,7 @@ VKAPI_ATTR VkResult VKAPI_CALL MapMemory(
     layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(device), layer_data_map);
     {
         std::lock_guard<std::mutex> lock(global_lock);
-        memory = Unwrap(dev_data, memory);
+        memory = Unwrap(memory);
     }
     VkResult result = dev_data->dispatch_table.MapMemory(device, memory, offset, size, flags, ppData);
 
@@ -435,7 +441,7 @@ VKAPI_ATTR void VKAPI_CALL UnmapMemory(
     layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(device), layer_data_map);
     {
         std::lock_guard<std::mutex> lock(global_lock);
-        memory = Unwrap(dev_data, memory);
+        memory = Unwrap(memory);
     }
     dev_data->dispatch_table.UnmapMemory(device, memory);
 
@@ -455,7 +461,7 @@ VKAPI_ATTR VkResult VKAPI_CALL FlushMappedMemoryRanges(
             for (uint32_t index0 = 0; index0 < memoryRangeCount; ++index0) {
                 local_pMemoryRanges[index0].initialize(&pMemoryRanges[index0]);
                 if (pMemoryRanges[index0].memory) {
-                    local_pMemoryRanges[index0].memory = Unwrap(dev_data, pMemoryRanges[index0].memory);
+                    local_pMemoryRanges[index0].memory = Unwrap(pMemoryRanges[index0].memory);
                 }
             }
         }
@@ -481,7 +487,7 @@ VKAPI_ATTR VkResult VKAPI_CALL InvalidateMappedMemoryRanges(
             for (uint32_t index0 = 0; index0 < memoryRangeCount; ++index0) {
                 local_pMemoryRanges[index0].initialize(&pMemoryRanges[index0]);
                 if (pMemoryRanges[index0].memory) {
-                    local_pMemoryRanges[index0].memory = Unwrap(dev_data, pMemoryRanges[index0].memory);
+                    local_pMemoryRanges[index0].memory = Unwrap(pMemoryRanges[index0].memory);
                 }
             }
         }
@@ -501,7 +507,7 @@ VKAPI_ATTR void VKAPI_CALL GetDeviceMemoryCommitment(
     layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(device), layer_data_map);
     {
         std::lock_guard<std::mutex> lock(global_lock);
-        memory = Unwrap(dev_data, memory);
+        memory = Unwrap(memory);
     }
     dev_data->dispatch_table.GetDeviceMemoryCommitment(device, memory, pCommittedMemoryInBytes);
 
@@ -516,8 +522,8 @@ VKAPI_ATTR VkResult VKAPI_CALL BindBufferMemory(
     layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(device), layer_data_map);
     {
         std::lock_guard<std::mutex> lock(global_lock);
-        buffer = Unwrap(dev_data, buffer);
-        memory = Unwrap(dev_data, memory);
+        buffer = Unwrap(buffer);
+        memory = Unwrap(memory);
     }
     VkResult result = dev_data->dispatch_table.BindBufferMemory(device, buffer, memory, memoryOffset);
 
@@ -533,8 +539,8 @@ VKAPI_ATTR VkResult VKAPI_CALL BindImageMemory(
     layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(device), layer_data_map);
     {
         std::lock_guard<std::mutex> lock(global_lock);
-        image = Unwrap(dev_data, image);
-        memory = Unwrap(dev_data, memory);
+        image = Unwrap(image);
+        memory = Unwrap(memory);
     }
     VkResult result = dev_data->dispatch_table.BindImageMemory(device, image, memory, memoryOffset);
 
@@ -549,7 +555,7 @@ VKAPI_ATTR void VKAPI_CALL GetBufferMemoryRequirements(
     layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(device), layer_data_map);
     {
         std::lock_guard<std::mutex> lock(global_lock);
-        buffer = Unwrap(dev_data, buffer);
+        buffer = Unwrap(buffer);
     }
     dev_data->dispatch_table.GetBufferMemoryRequirements(device, buffer, pMemoryRequirements);
 
@@ -563,7 +569,7 @@ VKAPI_ATTR void VKAPI_CALL GetImageMemoryRequirements(
     layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(device), layer_data_map);
     {
         std::lock_guard<std::mutex> lock(global_lock);
-        image = Unwrap(dev_data, image);
+        image = Unwrap(image);
     }
     dev_data->dispatch_table.GetImageMemoryRequirements(device, image, pMemoryRequirements);
 
@@ -578,7 +584,7 @@ VKAPI_ATTR void VKAPI_CALL GetImageSparseMemoryRequirements(
     layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(device), layer_data_map);
     {
         std::lock_guard<std::mutex> lock(global_lock);
-        image = Unwrap(dev_data, image);
+        image = Unwrap(image);
     }
     dev_data->dispatch_table.GetImageSparseMemoryRequirements(device, image, pSparseMemoryRequirementCount, pSparseMemoryRequirements);
 
@@ -600,18 +606,18 @@ VKAPI_ATTR VkResult VKAPI_CALL QueueBindSparse(
                 local_pBindInfo[index0].initialize(&pBindInfo[index0]);
                 if (local_pBindInfo[index0].pWaitSemaphores) {
                     for (uint32_t index1 = 0; index1 < local_pBindInfo[index0].waitSemaphoreCount; ++index1) {
-                        local_pBindInfo[index0].pWaitSemaphores[index1] = Unwrap(dev_data, local_pBindInfo[index0].pWaitSemaphores[index1]);
+                        local_pBindInfo[index0].pWaitSemaphores[index1] = Unwrap(local_pBindInfo[index0].pWaitSemaphores[index1]);
                     }
                 }
                 if (local_pBindInfo[index0].pBufferBinds) {
                     for (uint32_t index1 = 0; index1 < local_pBindInfo[index0].bufferBindCount; ++index1) {
                         if (pBindInfo[index0].pBufferBinds[index1].buffer) {
-                            local_pBindInfo[index0].pBufferBinds[index1].buffer = Unwrap(dev_data, pBindInfo[index0].pBufferBinds[index1].buffer);
+                            local_pBindInfo[index0].pBufferBinds[index1].buffer = Unwrap(pBindInfo[index0].pBufferBinds[index1].buffer);
                         }
                         if (local_pBindInfo[index0].pBufferBinds[index1].pBinds) {
                             for (uint32_t index2 = 0; index2 < local_pBindInfo[index0].pBufferBinds[index1].bindCount; ++index2) {
                                 if (pBindInfo[index0].pBufferBinds[index1].pBinds[index2].memory) {
-                                    local_pBindInfo[index0].pBufferBinds[index1].pBinds[index2].memory = Unwrap(dev_data, pBindInfo[index0].pBufferBinds[index1].pBinds[index2].memory);
+                                    local_pBindInfo[index0].pBufferBinds[index1].pBinds[index2].memory = Unwrap(pBindInfo[index0].pBufferBinds[index1].pBinds[index2].memory);
                                 }
                             }
                         }
@@ -620,12 +626,12 @@ VKAPI_ATTR VkResult VKAPI_CALL QueueBindSparse(
                 if (local_pBindInfo[index0].pImageOpaqueBinds) {
                     for (uint32_t index1 = 0; index1 < local_pBindInfo[index0].imageOpaqueBindCount; ++index1) {
                         if (pBindInfo[index0].pImageOpaqueBinds[index1].image) {
-                            local_pBindInfo[index0].pImageOpaqueBinds[index1].image = Unwrap(dev_data, pBindInfo[index0].pImageOpaqueBinds[index1].image);
+                            local_pBindInfo[index0].pImageOpaqueBinds[index1].image = Unwrap(pBindInfo[index0].pImageOpaqueBinds[index1].image);
                         }
                         if (local_pBindInfo[index0].pImageOpaqueBinds[index1].pBinds) {
                             for (uint32_t index2 = 0; index2 < local_pBindInfo[index0].pImageOpaqueBinds[index1].bindCount; ++index2) {
                                 if (pBindInfo[index0].pImageOpaqueBinds[index1].pBinds[index2].memory) {
-                                    local_pBindInfo[index0].pImageOpaqueBinds[index1].pBinds[index2].memory = Unwrap(dev_data, pBindInfo[index0].pImageOpaqueBinds[index1].pBinds[index2].memory);
+                                    local_pBindInfo[index0].pImageOpaqueBinds[index1].pBinds[index2].memory = Unwrap(pBindInfo[index0].pImageOpaqueBinds[index1].pBinds[index2].memory);
                                 }
                             }
                         }
@@ -634,12 +640,12 @@ VKAPI_ATTR VkResult VKAPI_CALL QueueBindSparse(
                 if (local_pBindInfo[index0].pImageBinds) {
                     for (uint32_t index1 = 0; index1 < local_pBindInfo[index0].imageBindCount; ++index1) {
                         if (pBindInfo[index0].pImageBinds[index1].image) {
-                            local_pBindInfo[index0].pImageBinds[index1].image = Unwrap(dev_data, pBindInfo[index0].pImageBinds[index1].image);
+                            local_pBindInfo[index0].pImageBinds[index1].image = Unwrap(pBindInfo[index0].pImageBinds[index1].image);
                         }
                         if (local_pBindInfo[index0].pImageBinds[index1].pBinds) {
                             for (uint32_t index2 = 0; index2 < local_pBindInfo[index0].pImageBinds[index1].bindCount; ++index2) {
                                 if (pBindInfo[index0].pImageBinds[index1].pBinds[index2].memory) {
-                                    local_pBindInfo[index0].pImageBinds[index1].pBinds[index2].memory = Unwrap(dev_data, pBindInfo[index0].pImageBinds[index1].pBinds[index2].memory);
+                                    local_pBindInfo[index0].pImageBinds[index1].pBinds[index2].memory = Unwrap(pBindInfo[index0].pImageBinds[index1].pBinds[index2].memory);
                                 }
                             }
                         }
@@ -647,12 +653,12 @@ VKAPI_ATTR VkResult VKAPI_CALL QueueBindSparse(
                 }
                 if (local_pBindInfo[index0].pSignalSemaphores) {
                     for (uint32_t index1 = 0; index1 < local_pBindInfo[index0].signalSemaphoreCount; ++index1) {
-                        local_pBindInfo[index0].pSignalSemaphores[index1] = Unwrap(dev_data, local_pBindInfo[index0].pSignalSemaphores[index1]);
+                        local_pBindInfo[index0].pSignalSemaphores[index1] = Unwrap(local_pBindInfo[index0].pSignalSemaphores[index1]);
                     }
                 }
             }
         }
-        fence = Unwrap(dev_data, fence);
+        fence = Unwrap(fence);
     }
     VkResult result = dev_data->dispatch_table.QueueBindSparse(queue, bindInfoCount, (const VkBindSparseInfo*)local_pBindInfo, fence);
     if (local_pBindInfo) {
@@ -671,7 +677,7 @@ VKAPI_ATTR VkResult VKAPI_CALL CreateFence(
     VkResult result = dev_data->dispatch_table.CreateFence(device, pCreateInfo, pAllocator, pFence);
     if (VK_SUCCESS == result) {
         std::lock_guard<std::mutex> lock(global_lock);
-        *pFence = WrapNew(dev_data, *pFence);
+        *pFence = WrapNew(*pFence);
     }
     return result;
 }
@@ -684,8 +690,8 @@ VKAPI_ATTR void VKAPI_CALL DestroyFence(
     layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(device), layer_data_map);
     std::unique_lock<std::mutex> lock(global_lock);
     uint64_t fence_id = reinterpret_cast<uint64_t &>(fence);
-    fence = (VkFence)dev_data->unique_id_mapping[fence_id];
-    dev_data->unique_id_mapping.erase(fence_id);
+    fence = (VkFence)unique_id_mapping[fence_id];
+    unique_id_mapping.erase(fence_id);
     lock.unlock();
     dev_data->dispatch_table.DestroyFence(device, fence, pAllocator);
 
@@ -703,7 +709,7 @@ VKAPI_ATTR VkResult VKAPI_CALL ResetFences(
         if (pFences) {
             local_pFences = new VkFence[fenceCount];
             for (uint32_t index0 = 0; index0 < fenceCount; ++index0) {
-                local_pFences[index0] = Unwrap(dev_data, pFences[index0]);
+                local_pFences[index0] = Unwrap(pFences[index0]);
             }
         }
     }
@@ -720,7 +726,7 @@ VKAPI_ATTR VkResult VKAPI_CALL GetFenceStatus(
     layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(device), layer_data_map);
     {
         std::lock_guard<std::mutex> lock(global_lock);
-        fence = Unwrap(dev_data, fence);
+        fence = Unwrap(fence);
     }
     VkResult result = dev_data->dispatch_table.GetFenceStatus(device, fence);
 
@@ -741,7 +747,7 @@ VKAPI_ATTR VkResult VKAPI_CALL WaitForFences(
         if (pFences) {
             local_pFences = new VkFence[fenceCount];
             for (uint32_t index0 = 0; index0 < fenceCount; ++index0) {
-                local_pFences[index0] = Unwrap(dev_data, pFences[index0]);
+                local_pFences[index0] = Unwrap(pFences[index0]);
             }
         }
     }
@@ -761,7 +767,7 @@ VKAPI_ATTR VkResult VKAPI_CALL CreateSemaphore(
     VkResult result = dev_data->dispatch_table.CreateSemaphore(device, pCreateInfo, pAllocator, pSemaphore);
     if (VK_SUCCESS == result) {
         std::lock_guard<std::mutex> lock(global_lock);
-        *pSemaphore = WrapNew(dev_data, *pSemaphore);
+        *pSemaphore = WrapNew(*pSemaphore);
     }
     return result;
 }
@@ -774,8 +780,8 @@ VKAPI_ATTR void VKAPI_CALL DestroySemaphore(
     layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(device), layer_data_map);
     std::unique_lock<std::mutex> lock(global_lock);
     uint64_t semaphore_id = reinterpret_cast<uint64_t &>(semaphore);
-    semaphore = (VkSemaphore)dev_data->unique_id_mapping[semaphore_id];
-    dev_data->unique_id_mapping.erase(semaphore_id);
+    semaphore = (VkSemaphore)unique_id_mapping[semaphore_id];
+    unique_id_mapping.erase(semaphore_id);
     lock.unlock();
     dev_data->dispatch_table.DestroySemaphore(device, semaphore, pAllocator);
 
@@ -791,7 +797,7 @@ VKAPI_ATTR VkResult VKAPI_CALL CreateEvent(
     VkResult result = dev_data->dispatch_table.CreateEvent(device, pCreateInfo, pAllocator, pEvent);
     if (VK_SUCCESS == result) {
         std::lock_guard<std::mutex> lock(global_lock);
-        *pEvent = WrapNew(dev_data, *pEvent);
+        *pEvent = WrapNew(*pEvent);
     }
     return result;
 }
@@ -804,8 +810,8 @@ VKAPI_ATTR void VKAPI_CALL DestroyEvent(
     layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(device), layer_data_map);
     std::unique_lock<std::mutex> lock(global_lock);
     uint64_t event_id = reinterpret_cast<uint64_t &>(event);
-    event = (VkEvent)dev_data->unique_id_mapping[event_id];
-    dev_data->unique_id_mapping.erase(event_id);
+    event = (VkEvent)unique_id_mapping[event_id];
+    unique_id_mapping.erase(event_id);
     lock.unlock();
     dev_data->dispatch_table.DestroyEvent(device, event, pAllocator);
 
@@ -818,7 +824,7 @@ VKAPI_ATTR VkResult VKAPI_CALL GetEventStatus(
     layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(device), layer_data_map);
     {
         std::lock_guard<std::mutex> lock(global_lock);
-        event = Unwrap(dev_data, event);
+        event = Unwrap(event);
     }
     VkResult result = dev_data->dispatch_table.GetEventStatus(device, event);
 
@@ -832,7 +838,7 @@ VKAPI_ATTR VkResult VKAPI_CALL SetEvent(
     layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(device), layer_data_map);
     {
         std::lock_guard<std::mutex> lock(global_lock);
-        event = Unwrap(dev_data, event);
+        event = Unwrap(event);
     }
     VkResult result = dev_data->dispatch_table.SetEvent(device, event);
 
@@ -846,7 +852,7 @@ VKAPI_ATTR VkResult VKAPI_CALL ResetEvent(
     layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(device), layer_data_map);
     {
         std::lock_guard<std::mutex> lock(global_lock);
-        event = Unwrap(dev_data, event);
+        event = Unwrap(event);
     }
     VkResult result = dev_data->dispatch_table.ResetEvent(device, event);
 
@@ -863,7 +869,7 @@ VKAPI_ATTR VkResult VKAPI_CALL CreateQueryPool(
     VkResult result = dev_data->dispatch_table.CreateQueryPool(device, pCreateInfo, pAllocator, pQueryPool);
     if (VK_SUCCESS == result) {
         std::lock_guard<std::mutex> lock(global_lock);
-        *pQueryPool = WrapNew(dev_data, *pQueryPool);
+        *pQueryPool = WrapNew(*pQueryPool);
     }
     return result;
 }
@@ -876,8 +882,8 @@ VKAPI_ATTR void VKAPI_CALL DestroyQueryPool(
     layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(device), layer_data_map);
     std::unique_lock<std::mutex> lock(global_lock);
     uint64_t queryPool_id = reinterpret_cast<uint64_t &>(queryPool);
-    queryPool = (VkQueryPool)dev_data->unique_id_mapping[queryPool_id];
-    dev_data->unique_id_mapping.erase(queryPool_id);
+    queryPool = (VkQueryPool)unique_id_mapping[queryPool_id];
+    unique_id_mapping.erase(queryPool_id);
     lock.unlock();
     dev_data->dispatch_table.DestroyQueryPool(device, queryPool, pAllocator);
 
@@ -896,7 +902,7 @@ VKAPI_ATTR VkResult VKAPI_CALL GetQueryPoolResults(
     layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(device), layer_data_map);
     {
         std::lock_guard<std::mutex> lock(global_lock);
-        queryPool = Unwrap(dev_data, queryPool);
+        queryPool = Unwrap(queryPool);
     }
     VkResult result = dev_data->dispatch_table.GetQueryPoolResults(device, queryPool, firstQuery, queryCount, dataSize, pData, stride, flags);
 
@@ -913,7 +919,7 @@ VKAPI_ATTR VkResult VKAPI_CALL CreateBuffer(
     VkResult result = dev_data->dispatch_table.CreateBuffer(device, pCreateInfo, pAllocator, pBuffer);
     if (VK_SUCCESS == result) {
         std::lock_guard<std::mutex> lock(global_lock);
-        *pBuffer = WrapNew(dev_data, *pBuffer);
+        *pBuffer = WrapNew(*pBuffer);
     }
     return result;
 }
@@ -926,8 +932,8 @@ VKAPI_ATTR void VKAPI_CALL DestroyBuffer(
     layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(device), layer_data_map);
     std::unique_lock<std::mutex> lock(global_lock);
     uint64_t buffer_id = reinterpret_cast<uint64_t &>(buffer);
-    buffer = (VkBuffer)dev_data->unique_id_mapping[buffer_id];
-    dev_data->unique_id_mapping.erase(buffer_id);
+    buffer = (VkBuffer)unique_id_mapping[buffer_id];
+    unique_id_mapping.erase(buffer_id);
     lock.unlock();
     dev_data->dispatch_table.DestroyBuffer(device, buffer, pAllocator);
 
@@ -946,7 +952,7 @@ VKAPI_ATTR VkResult VKAPI_CALL CreateBufferView(
         if (pCreateInfo) {
             local_pCreateInfo = new safe_VkBufferViewCreateInfo(pCreateInfo);
             if (pCreateInfo->buffer) {
-                local_pCreateInfo->buffer = Unwrap(dev_data, pCreateInfo->buffer);
+                local_pCreateInfo->buffer = Unwrap(pCreateInfo->buffer);
             }
         }
     }
@@ -956,7 +962,7 @@ VKAPI_ATTR VkResult VKAPI_CALL CreateBufferView(
     }
     if (VK_SUCCESS == result) {
         std::lock_guard<std::mutex> lock(global_lock);
-        *pView = WrapNew(dev_data, *pView);
+        *pView = WrapNew(*pView);
     }
     return result;
 }
@@ -969,8 +975,8 @@ VKAPI_ATTR void VKAPI_CALL DestroyBufferView(
     layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(device), layer_data_map);
     std::unique_lock<std::mutex> lock(global_lock);
     uint64_t bufferView_id = reinterpret_cast<uint64_t &>(bufferView);
-    bufferView = (VkBufferView)dev_data->unique_id_mapping[bufferView_id];
-    dev_data->unique_id_mapping.erase(bufferView_id);
+    bufferView = (VkBufferView)unique_id_mapping[bufferView_id];
+    unique_id_mapping.erase(bufferView_id);
     lock.unlock();
     dev_data->dispatch_table.DestroyBufferView(device, bufferView, pAllocator);
 
@@ -988,7 +994,7 @@ VKAPI_ATTR VkResult VKAPI_CALL CreateImage(
         std::lock_guard<std::mutex> lock(global_lock);
         if (pCreateInfo) {
             local_pCreateInfo = new safe_VkImageCreateInfo(pCreateInfo);
-            local_pCreateInfo->pNext = CreateUnwrappedExtensionStructs(dev_data, local_pCreateInfo->pNext);
+            local_pCreateInfo->pNext = CreateUnwrappedExtensionStructs(local_pCreateInfo->pNext);
         }
     }
     VkResult result = dev_data->dispatch_table.CreateImage(device, (const VkImageCreateInfo*)local_pCreateInfo, pAllocator, pImage);
@@ -998,7 +1004,7 @@ VKAPI_ATTR VkResult VKAPI_CALL CreateImage(
     }
     if (VK_SUCCESS == result) {
         std::lock_guard<std::mutex> lock(global_lock);
-        *pImage = WrapNew(dev_data, *pImage);
+        *pImage = WrapNew(*pImage);
     }
     return result;
 }
@@ -1011,8 +1017,8 @@ VKAPI_ATTR void VKAPI_CALL DestroyImage(
     layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(device), layer_data_map);
     std::unique_lock<std::mutex> lock(global_lock);
     uint64_t image_id = reinterpret_cast<uint64_t &>(image);
-    image = (VkImage)dev_data->unique_id_mapping[image_id];
-    dev_data->unique_id_mapping.erase(image_id);
+    image = (VkImage)unique_id_mapping[image_id];
+    unique_id_mapping.erase(image_id);
     lock.unlock();
     dev_data->dispatch_table.DestroyImage(device, image, pAllocator);
 
@@ -1027,7 +1033,7 @@ VKAPI_ATTR void VKAPI_CALL GetImageSubresourceLayout(
     layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(device), layer_data_map);
     {
         std::lock_guard<std::mutex> lock(global_lock);
-        image = Unwrap(dev_data, image);
+        image = Unwrap(image);
     }
     dev_data->dispatch_table.GetImageSubresourceLayout(device, image, pSubresource, pLayout);
 
@@ -1046,9 +1052,9 @@ VKAPI_ATTR VkResult VKAPI_CALL CreateImageView(
         if (pCreateInfo) {
             local_pCreateInfo = new safe_VkImageViewCreateInfo(pCreateInfo);
             if (pCreateInfo->image) {
-                local_pCreateInfo->image = Unwrap(dev_data, pCreateInfo->image);
+                local_pCreateInfo->image = Unwrap(pCreateInfo->image);
             }
-            local_pCreateInfo->pNext = CreateUnwrappedExtensionStructs(dev_data, local_pCreateInfo->pNext);
+            local_pCreateInfo->pNext = CreateUnwrappedExtensionStructs(local_pCreateInfo->pNext);
         }
     }
     VkResult result = dev_data->dispatch_table.CreateImageView(device, (const VkImageViewCreateInfo*)local_pCreateInfo, pAllocator, pView);
@@ -1058,7 +1064,7 @@ VKAPI_ATTR VkResult VKAPI_CALL CreateImageView(
     }
     if (VK_SUCCESS == result) {
         std::lock_guard<std::mutex> lock(global_lock);
-        *pView = WrapNew(dev_data, *pView);
+        *pView = WrapNew(*pView);
     }
     return result;
 }
@@ -1071,8 +1077,8 @@ VKAPI_ATTR void VKAPI_CALL DestroyImageView(
     layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(device), layer_data_map);
     std::unique_lock<std::mutex> lock(global_lock);
     uint64_t imageView_id = reinterpret_cast<uint64_t &>(imageView);
-    imageView = (VkImageView)dev_data->unique_id_mapping[imageView_id];
-    dev_data->unique_id_mapping.erase(imageView_id);
+    imageView = (VkImageView)unique_id_mapping[imageView_id];
+    unique_id_mapping.erase(imageView_id);
     lock.unlock();
     dev_data->dispatch_table.DestroyImageView(device, imageView, pAllocator);
 
@@ -1090,7 +1096,7 @@ VKAPI_ATTR VkResult VKAPI_CALL CreateShaderModule(
         std::lock_guard<std::mutex> lock(global_lock);
         if (pCreateInfo) {
             local_pCreateInfo = new safe_VkShaderModuleCreateInfo(pCreateInfo);
-            local_pCreateInfo->pNext = CreateUnwrappedExtensionStructs(dev_data, local_pCreateInfo->pNext);
+            local_pCreateInfo->pNext = CreateUnwrappedExtensionStructs(local_pCreateInfo->pNext);
         }
     }
     VkResult result = dev_data->dispatch_table.CreateShaderModule(device, (const VkShaderModuleCreateInfo*)local_pCreateInfo, pAllocator, pShaderModule);
@@ -1100,7 +1106,7 @@ VKAPI_ATTR VkResult VKAPI_CALL CreateShaderModule(
     }
     if (VK_SUCCESS == result) {
         std::lock_guard<std::mutex> lock(global_lock);
-        *pShaderModule = WrapNew(dev_data, *pShaderModule);
+        *pShaderModule = WrapNew(*pShaderModule);
     }
     return result;
 }
@@ -1113,8 +1119,8 @@ VKAPI_ATTR void VKAPI_CALL DestroyShaderModule(
     layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(device), layer_data_map);
     std::unique_lock<std::mutex> lock(global_lock);
     uint64_t shaderModule_id = reinterpret_cast<uint64_t &>(shaderModule);
-    shaderModule = (VkShaderModule)dev_data->unique_id_mapping[shaderModule_id];
-    dev_data->unique_id_mapping.erase(shaderModule_id);
+    shaderModule = (VkShaderModule)unique_id_mapping[shaderModule_id];
+    unique_id_mapping.erase(shaderModule_id);
     lock.unlock();
     dev_data->dispatch_table.DestroyShaderModule(device, shaderModule, pAllocator);
 
@@ -1130,7 +1136,7 @@ VKAPI_ATTR VkResult VKAPI_CALL CreatePipelineCache(
     VkResult result = dev_data->dispatch_table.CreatePipelineCache(device, pCreateInfo, pAllocator, pPipelineCache);
     if (VK_SUCCESS == result) {
         std::lock_guard<std::mutex> lock(global_lock);
-        *pPipelineCache = WrapNew(dev_data, *pPipelineCache);
+        *pPipelineCache = WrapNew(*pPipelineCache);
     }
     return result;
 }
@@ -1143,8 +1149,8 @@ VKAPI_ATTR void VKAPI_CALL DestroyPipelineCache(
     layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(device), layer_data_map);
     std::unique_lock<std::mutex> lock(global_lock);
     uint64_t pipelineCache_id = reinterpret_cast<uint64_t &>(pipelineCache);
-    pipelineCache = (VkPipelineCache)dev_data->unique_id_mapping[pipelineCache_id];
-    dev_data->unique_id_mapping.erase(pipelineCache_id);
+    pipelineCache = (VkPipelineCache)unique_id_mapping[pipelineCache_id];
+    unique_id_mapping.erase(pipelineCache_id);
     lock.unlock();
     dev_data->dispatch_table.DestroyPipelineCache(device, pipelineCache, pAllocator);
 
@@ -1159,7 +1165,7 @@ VKAPI_ATTR VkResult VKAPI_CALL GetPipelineCacheData(
     layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(device), layer_data_map);
     {
         std::lock_guard<std::mutex> lock(global_lock);
-        pipelineCache = Unwrap(dev_data, pipelineCache);
+        pipelineCache = Unwrap(pipelineCache);
     }
     VkResult result = dev_data->dispatch_table.GetPipelineCacheData(device, pipelineCache, pDataSize, pData);
 
@@ -1176,11 +1182,11 @@ VKAPI_ATTR VkResult VKAPI_CALL MergePipelineCaches(
     VkPipelineCache *local_pSrcCaches = NULL;
     {
         std::lock_guard<std::mutex> lock(global_lock);
-        dstCache = Unwrap(dev_data, dstCache);
+        dstCache = Unwrap(dstCache);
         if (pSrcCaches) {
             local_pSrcCaches = new VkPipelineCache[srcCacheCount];
             for (uint32_t index0 = 0; index0 < srcCacheCount; ++index0) {
-                local_pSrcCaches[index0] = Unwrap(dev_data, pSrcCaches[index0]);
+                local_pSrcCaches[index0] = Unwrap(pSrcCaches[index0]);
             }
         }
     }
@@ -1216,8 +1222,8 @@ VKAPI_ATTR void VKAPI_CALL DestroyPipeline(
     layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(device), layer_data_map);
     std::unique_lock<std::mutex> lock(global_lock);
     uint64_t pipeline_id = reinterpret_cast<uint64_t &>(pipeline);
-    pipeline = (VkPipeline)dev_data->unique_id_mapping[pipeline_id];
-    dev_data->unique_id_mapping.erase(pipeline_id);
+    pipeline = (VkPipeline)unique_id_mapping[pipeline_id];
+    unique_id_mapping.erase(pipeline_id);
     lock.unlock();
     dev_data->dispatch_table.DestroyPipeline(device, pipeline, pAllocator);
 
@@ -1237,7 +1243,7 @@ VKAPI_ATTR VkResult VKAPI_CALL CreatePipelineLayout(
             local_pCreateInfo = new safe_VkPipelineLayoutCreateInfo(pCreateInfo);
             if (local_pCreateInfo->pSetLayouts) {
                 for (uint32_t index1 = 0; index1 < local_pCreateInfo->setLayoutCount; ++index1) {
-                    local_pCreateInfo->pSetLayouts[index1] = Unwrap(dev_data, local_pCreateInfo->pSetLayouts[index1]);
+                    local_pCreateInfo->pSetLayouts[index1] = Unwrap(local_pCreateInfo->pSetLayouts[index1]);
                 }
             }
         }
@@ -1248,7 +1254,7 @@ VKAPI_ATTR VkResult VKAPI_CALL CreatePipelineLayout(
     }
     if (VK_SUCCESS == result) {
         std::lock_guard<std::mutex> lock(global_lock);
-        *pPipelineLayout = WrapNew(dev_data, *pPipelineLayout);
+        *pPipelineLayout = WrapNew(*pPipelineLayout);
     }
     return result;
 }
@@ -1261,8 +1267,8 @@ VKAPI_ATTR void VKAPI_CALL DestroyPipelineLayout(
     layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(device), layer_data_map);
     std::unique_lock<std::mutex> lock(global_lock);
     uint64_t pipelineLayout_id = reinterpret_cast<uint64_t &>(pipelineLayout);
-    pipelineLayout = (VkPipelineLayout)dev_data->unique_id_mapping[pipelineLayout_id];
-    dev_data->unique_id_mapping.erase(pipelineLayout_id);
+    pipelineLayout = (VkPipelineLayout)unique_id_mapping[pipelineLayout_id];
+    unique_id_mapping.erase(pipelineLayout_id);
     lock.unlock();
     dev_data->dispatch_table.DestroyPipelineLayout(device, pipelineLayout, pAllocator);
 
@@ -1280,7 +1286,7 @@ VKAPI_ATTR VkResult VKAPI_CALL CreateSampler(
         std::lock_guard<std::mutex> lock(global_lock);
         if (pCreateInfo) {
             local_pCreateInfo = new safe_VkSamplerCreateInfo(pCreateInfo);
-            local_pCreateInfo->pNext = CreateUnwrappedExtensionStructs(dev_data, local_pCreateInfo->pNext);
+            local_pCreateInfo->pNext = CreateUnwrappedExtensionStructs(local_pCreateInfo->pNext);
         }
     }
     VkResult result = dev_data->dispatch_table.CreateSampler(device, (const VkSamplerCreateInfo*)local_pCreateInfo, pAllocator, pSampler);
@@ -1290,7 +1296,7 @@ VKAPI_ATTR VkResult VKAPI_CALL CreateSampler(
     }
     if (VK_SUCCESS == result) {
         std::lock_guard<std::mutex> lock(global_lock);
-        *pSampler = WrapNew(dev_data, *pSampler);
+        *pSampler = WrapNew(*pSampler);
     }
     return result;
 }
@@ -1303,8 +1309,8 @@ VKAPI_ATTR void VKAPI_CALL DestroySampler(
     layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(device), layer_data_map);
     std::unique_lock<std::mutex> lock(global_lock);
     uint64_t sampler_id = reinterpret_cast<uint64_t &>(sampler);
-    sampler = (VkSampler)dev_data->unique_id_mapping[sampler_id];
-    dev_data->unique_id_mapping.erase(sampler_id);
+    sampler = (VkSampler)unique_id_mapping[sampler_id];
+    unique_id_mapping.erase(sampler_id);
     lock.unlock();
     dev_data->dispatch_table.DestroySampler(device, sampler, pAllocator);
 
@@ -1326,7 +1332,7 @@ VKAPI_ATTR VkResult VKAPI_CALL CreateDescriptorSetLayout(
                 for (uint32_t index1 = 0; index1 < local_pCreateInfo->bindingCount; ++index1) {
                     if (local_pCreateInfo->pBindings[index1].pImmutableSamplers) {
                         for (uint32_t index2 = 0; index2 < local_pCreateInfo->pBindings[index1].descriptorCount; ++index2) {
-                            local_pCreateInfo->pBindings[index1].pImmutableSamplers[index2] = Unwrap(dev_data, local_pCreateInfo->pBindings[index1].pImmutableSamplers[index2]);
+                            local_pCreateInfo->pBindings[index1].pImmutableSamplers[index2] = Unwrap(local_pCreateInfo->pBindings[index1].pImmutableSamplers[index2]);
                         }
                     }
                 }
@@ -1339,7 +1345,7 @@ VKAPI_ATTR VkResult VKAPI_CALL CreateDescriptorSetLayout(
     }
     if (VK_SUCCESS == result) {
         std::lock_guard<std::mutex> lock(global_lock);
-        *pSetLayout = WrapNew(dev_data, *pSetLayout);
+        *pSetLayout = WrapNew(*pSetLayout);
     }
     return result;
 }
@@ -1352,8 +1358,8 @@ VKAPI_ATTR void VKAPI_CALL DestroyDescriptorSetLayout(
     layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(device), layer_data_map);
     std::unique_lock<std::mutex> lock(global_lock);
     uint64_t descriptorSetLayout_id = reinterpret_cast<uint64_t &>(descriptorSetLayout);
-    descriptorSetLayout = (VkDescriptorSetLayout)dev_data->unique_id_mapping[descriptorSetLayout_id];
-    dev_data->unique_id_mapping.erase(descriptorSetLayout_id);
+    descriptorSetLayout = (VkDescriptorSetLayout)unique_id_mapping[descriptorSetLayout_id];
+    unique_id_mapping.erase(descriptorSetLayout_id);
     lock.unlock();
     dev_data->dispatch_table.DestroyDescriptorSetLayout(device, descriptorSetLayout, pAllocator);
 
@@ -1369,7 +1375,7 @@ VKAPI_ATTR VkResult VKAPI_CALL CreateDescriptorPool(
     VkResult result = dev_data->dispatch_table.CreateDescriptorPool(device, pCreateInfo, pAllocator, pDescriptorPool);
     if (VK_SUCCESS == result) {
         std::lock_guard<std::mutex> lock(global_lock);
-        *pDescriptorPool = WrapNew(dev_data, *pDescriptorPool);
+        *pDescriptorPool = WrapNew(*pDescriptorPool);
     }
     return result;
 }
@@ -1382,8 +1388,8 @@ VKAPI_ATTR void VKAPI_CALL DestroyDescriptorPool(
     layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(device), layer_data_map);
     std::unique_lock<std::mutex> lock(global_lock);
     uint64_t descriptorPool_id = reinterpret_cast<uint64_t &>(descriptorPool);
-    descriptorPool = (VkDescriptorPool)dev_data->unique_id_mapping[descriptorPool_id];
-    dev_data->unique_id_mapping.erase(descriptorPool_id);
+    descriptorPool = (VkDescriptorPool)unique_id_mapping[descriptorPool_id];
+    unique_id_mapping.erase(descriptorPool_id);
     lock.unlock();
     dev_data->dispatch_table.DestroyDescriptorPool(device, descriptorPool, pAllocator);
 
@@ -1397,7 +1403,7 @@ VKAPI_ATTR VkResult VKAPI_CALL ResetDescriptorPool(
     layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(device), layer_data_map);
     {
         std::lock_guard<std::mutex> lock(global_lock);
-        descriptorPool = Unwrap(dev_data, descriptorPool);
+        descriptorPool = Unwrap(descriptorPool);
     }
     VkResult result = dev_data->dispatch_table.ResetDescriptorPool(device, descriptorPool, flags);
 
@@ -1416,11 +1422,11 @@ VKAPI_ATTR VkResult VKAPI_CALL AllocateDescriptorSets(
         if (pAllocateInfo) {
             local_pAllocateInfo = new safe_VkDescriptorSetAllocateInfo(pAllocateInfo);
             if (pAllocateInfo->descriptorPool) {
-                local_pAllocateInfo->descriptorPool = Unwrap(dev_data, pAllocateInfo->descriptorPool);
+                local_pAllocateInfo->descriptorPool = Unwrap(pAllocateInfo->descriptorPool);
             }
             if (local_pAllocateInfo->pSetLayouts) {
                 for (uint32_t index1 = 0; index1 < local_pAllocateInfo->descriptorSetCount; ++index1) {
-                    local_pAllocateInfo->pSetLayouts[index1] = Unwrap(dev_data, local_pAllocateInfo->pSetLayouts[index1]);
+                    local_pAllocateInfo->pSetLayouts[index1] = Unwrap(local_pAllocateInfo->pSetLayouts[index1]);
                 }
             }
         }
@@ -1432,7 +1438,7 @@ VKAPI_ATTR VkResult VKAPI_CALL AllocateDescriptorSets(
     if (VK_SUCCESS == result) {
         std::lock_guard<std::mutex> lock(global_lock);
         for (uint32_t index0 = 0; index0 < pAllocateInfo->descriptorSetCount; index0++) {
-            pDescriptorSets[index0] = WrapNew(dev_data, pDescriptorSets[index0]);
+            pDescriptorSets[index0] = WrapNew(pDescriptorSets[index0]);
         }
     }
     return result;
@@ -1448,11 +1454,11 @@ VKAPI_ATTR VkResult VKAPI_CALL FreeDescriptorSets(
     VkDescriptorSet *local_pDescriptorSets = NULL;
     {
         std::lock_guard<std::mutex> lock(global_lock);
-        descriptorPool = Unwrap(dev_data, descriptorPool);
+        descriptorPool = Unwrap(descriptorPool);
         if (pDescriptorSets) {
             local_pDescriptorSets = new VkDescriptorSet[descriptorSetCount];
             for (uint32_t index0 = 0; index0 < descriptorSetCount; ++index0) {
-                local_pDescriptorSets[index0] = Unwrap(dev_data, pDescriptorSets[index0]);
+                local_pDescriptorSets[index0] = Unwrap(pDescriptorSets[index0]);
             }
         }
     }
@@ -1464,7 +1470,7 @@ VKAPI_ATTR VkResult VKAPI_CALL FreeDescriptorSets(
         for (uint32_t index0 = 0; index0 < descriptorSetCount; index0++) {
             VkDescriptorSet handle = pDescriptorSets[index0];
             uint64_t unique_id = reinterpret_cast<uint64_t &>(handle);
-            dev_data->unique_id_mapping.erase(unique_id);
+            unique_id_mapping.erase(unique_id);
         }
     }
     return result;
@@ -1487,28 +1493,28 @@ VKAPI_ATTR void VKAPI_CALL UpdateDescriptorSets(
             for (uint32_t index0 = 0; index0 < descriptorWriteCount; ++index0) {
                 local_pDescriptorWrites[index0].initialize(&pDescriptorWrites[index0]);
                 if (pDescriptorWrites[index0].dstSet) {
-                    local_pDescriptorWrites[index0].dstSet = Unwrap(dev_data, pDescriptorWrites[index0].dstSet);
+                    local_pDescriptorWrites[index0].dstSet = Unwrap(pDescriptorWrites[index0].dstSet);
                 }
                 if (local_pDescriptorWrites[index0].pImageInfo) {
                     for (uint32_t index1 = 0; index1 < local_pDescriptorWrites[index0].descriptorCount; ++index1) {
                         if (pDescriptorWrites[index0].pImageInfo[index1].sampler) {
-                            local_pDescriptorWrites[index0].pImageInfo[index1].sampler = Unwrap(dev_data, pDescriptorWrites[index0].pImageInfo[index1].sampler);
+                            local_pDescriptorWrites[index0].pImageInfo[index1].sampler = Unwrap(pDescriptorWrites[index0].pImageInfo[index1].sampler);
                         }
                         if (pDescriptorWrites[index0].pImageInfo[index1].imageView) {
-                            local_pDescriptorWrites[index0].pImageInfo[index1].imageView = Unwrap(dev_data, pDescriptorWrites[index0].pImageInfo[index1].imageView);
+                            local_pDescriptorWrites[index0].pImageInfo[index1].imageView = Unwrap(pDescriptorWrites[index0].pImageInfo[index1].imageView);
                         }
                     }
                 }
                 if (local_pDescriptorWrites[index0].pBufferInfo) {
                     for (uint32_t index1 = 0; index1 < local_pDescriptorWrites[index0].descriptorCount; ++index1) {
                         if (pDescriptorWrites[index0].pBufferInfo[index1].buffer) {
-                            local_pDescriptorWrites[index0].pBufferInfo[index1].buffer = Unwrap(dev_data, pDescriptorWrites[index0].pBufferInfo[index1].buffer);
+                            local_pDescriptorWrites[index0].pBufferInfo[index1].buffer = Unwrap(pDescriptorWrites[index0].pBufferInfo[index1].buffer);
                         }
                     }
                 }
                 if (local_pDescriptorWrites[index0].pTexelBufferView) {
                     for (uint32_t index1 = 0; index1 < local_pDescriptorWrites[index0].descriptorCount; ++index1) {
-                        local_pDescriptorWrites[index0].pTexelBufferView[index1] = Unwrap(dev_data, local_pDescriptorWrites[index0].pTexelBufferView[index1]);
+                        local_pDescriptorWrites[index0].pTexelBufferView[index1] = Unwrap(local_pDescriptorWrites[index0].pTexelBufferView[index1]);
                     }
                 }
             }
@@ -1518,10 +1524,10 @@ VKAPI_ATTR void VKAPI_CALL UpdateDescriptorSets(
             for (uint32_t index0 = 0; index0 < descriptorCopyCount; ++index0) {
                 local_pDescriptorCopies[index0].initialize(&pDescriptorCopies[index0]);
                 if (pDescriptorCopies[index0].srcSet) {
-                    local_pDescriptorCopies[index0].srcSet = Unwrap(dev_data, pDescriptorCopies[index0].srcSet);
+                    local_pDescriptorCopies[index0].srcSet = Unwrap(pDescriptorCopies[index0].srcSet);
                 }
                 if (pDescriptorCopies[index0].dstSet) {
-                    local_pDescriptorCopies[index0].dstSet = Unwrap(dev_data, pDescriptorCopies[index0].dstSet);
+                    local_pDescriptorCopies[index0].dstSet = Unwrap(pDescriptorCopies[index0].dstSet);
                 }
             }
         }
@@ -1548,11 +1554,11 @@ VKAPI_ATTR VkResult VKAPI_CALL CreateFramebuffer(
         if (pCreateInfo) {
             local_pCreateInfo = new safe_VkFramebufferCreateInfo(pCreateInfo);
             if (pCreateInfo->renderPass) {
-                local_pCreateInfo->renderPass = Unwrap(dev_data, pCreateInfo->renderPass);
+                local_pCreateInfo->renderPass = Unwrap(pCreateInfo->renderPass);
             }
             if (local_pCreateInfo->pAttachments) {
                 for (uint32_t index1 = 0; index1 < local_pCreateInfo->attachmentCount; ++index1) {
-                    local_pCreateInfo->pAttachments[index1] = Unwrap(dev_data, local_pCreateInfo->pAttachments[index1]);
+                    local_pCreateInfo->pAttachments[index1] = Unwrap(local_pCreateInfo->pAttachments[index1]);
                 }
             }
         }
@@ -1563,7 +1569,7 @@ VKAPI_ATTR VkResult VKAPI_CALL CreateFramebuffer(
     }
     if (VK_SUCCESS == result) {
         std::lock_guard<std::mutex> lock(global_lock);
-        *pFramebuffer = WrapNew(dev_data, *pFramebuffer);
+        *pFramebuffer = WrapNew(*pFramebuffer);
     }
     return result;
 }
@@ -1576,42 +1582,25 @@ VKAPI_ATTR void VKAPI_CALL DestroyFramebuffer(
     layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(device), layer_data_map);
     std::unique_lock<std::mutex> lock(global_lock);
     uint64_t framebuffer_id = reinterpret_cast<uint64_t &>(framebuffer);
-    framebuffer = (VkFramebuffer)dev_data->unique_id_mapping[framebuffer_id];
-    dev_data->unique_id_mapping.erase(framebuffer_id);
+    framebuffer = (VkFramebuffer)unique_id_mapping[framebuffer_id];
+    unique_id_mapping.erase(framebuffer_id);
     lock.unlock();
     dev_data->dispatch_table.DestroyFramebuffer(device, framebuffer, pAllocator);
 
 }
 
+// Declare only
 VKAPI_ATTR VkResult VKAPI_CALL CreateRenderPass(
     VkDevice                                    device,
     const VkRenderPassCreateInfo*               pCreateInfo,
     const VkAllocationCallbacks*                pAllocator,
-    VkRenderPass*                               pRenderPass)
-{
-    layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(device), layer_data_map);
-    VkResult result = dev_data->dispatch_table.CreateRenderPass(device, pCreateInfo, pAllocator, pRenderPass);
-    if (VK_SUCCESS == result) {
-        std::lock_guard<std::mutex> lock(global_lock);
-        *pRenderPass = WrapNew(dev_data, *pRenderPass);
-    }
-    return result;
-}
+    VkRenderPass*                               pRenderPass);
 
+// Declare only
 VKAPI_ATTR void VKAPI_CALL DestroyRenderPass(
     VkDevice                                    device,
     VkRenderPass                                renderPass,
-    const VkAllocationCallbacks*                pAllocator)
-{
-    layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(device), layer_data_map);
-    std::unique_lock<std::mutex> lock(global_lock);
-    uint64_t renderPass_id = reinterpret_cast<uint64_t &>(renderPass);
-    renderPass = (VkRenderPass)dev_data->unique_id_mapping[renderPass_id];
-    dev_data->unique_id_mapping.erase(renderPass_id);
-    lock.unlock();
-    dev_data->dispatch_table.DestroyRenderPass(device, renderPass, pAllocator);
-
-}
+    const VkAllocationCallbacks*                pAllocator);
 
 VKAPI_ATTR void VKAPI_CALL GetRenderAreaGranularity(
     VkDevice                                    device,
@@ -1621,7 +1610,7 @@ VKAPI_ATTR void VKAPI_CALL GetRenderAreaGranularity(
     layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(device), layer_data_map);
     {
         std::lock_guard<std::mutex> lock(global_lock);
-        renderPass = Unwrap(dev_data, renderPass);
+        renderPass = Unwrap(renderPass);
     }
     dev_data->dispatch_table.GetRenderAreaGranularity(device, renderPass, pGranularity);
 
@@ -1637,7 +1626,7 @@ VKAPI_ATTR VkResult VKAPI_CALL CreateCommandPool(
     VkResult result = dev_data->dispatch_table.CreateCommandPool(device, pCreateInfo, pAllocator, pCommandPool);
     if (VK_SUCCESS == result) {
         std::lock_guard<std::mutex> lock(global_lock);
-        *pCommandPool = WrapNew(dev_data, *pCommandPool);
+        *pCommandPool = WrapNew(*pCommandPool);
     }
     return result;
 }
@@ -1650,8 +1639,8 @@ VKAPI_ATTR void VKAPI_CALL DestroyCommandPool(
     layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(device), layer_data_map);
     std::unique_lock<std::mutex> lock(global_lock);
     uint64_t commandPool_id = reinterpret_cast<uint64_t &>(commandPool);
-    commandPool = (VkCommandPool)dev_data->unique_id_mapping[commandPool_id];
-    dev_data->unique_id_mapping.erase(commandPool_id);
+    commandPool = (VkCommandPool)unique_id_mapping[commandPool_id];
+    unique_id_mapping.erase(commandPool_id);
     lock.unlock();
     dev_data->dispatch_table.DestroyCommandPool(device, commandPool, pAllocator);
 
@@ -1665,7 +1654,7 @@ VKAPI_ATTR VkResult VKAPI_CALL ResetCommandPool(
     layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(device), layer_data_map);
     {
         std::lock_guard<std::mutex> lock(global_lock);
-        commandPool = Unwrap(dev_data, commandPool);
+        commandPool = Unwrap(commandPool);
     }
     VkResult result = dev_data->dispatch_table.ResetCommandPool(device, commandPool, flags);
 
@@ -1684,7 +1673,7 @@ VKAPI_ATTR VkResult VKAPI_CALL AllocateCommandBuffers(
         if (pAllocateInfo) {
             local_pAllocateInfo = new safe_VkCommandBufferAllocateInfo(pAllocateInfo);
             if (pAllocateInfo->commandPool) {
-                local_pAllocateInfo->commandPool = Unwrap(dev_data, pAllocateInfo->commandPool);
+                local_pAllocateInfo->commandPool = Unwrap(pAllocateInfo->commandPool);
             }
         }
     }
@@ -1704,7 +1693,7 @@ VKAPI_ATTR void VKAPI_CALL FreeCommandBuffers(
     layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(device), layer_data_map);
     {
         std::lock_guard<std::mutex> lock(global_lock);
-        commandPool = Unwrap(dev_data, commandPool);
+        commandPool = Unwrap(commandPool);
     }
     dev_data->dispatch_table.FreeCommandBuffers(device, commandPool, commandBufferCount, pCommandBuffers);
 
@@ -1722,10 +1711,10 @@ VKAPI_ATTR VkResult VKAPI_CALL BeginCommandBuffer(
             local_pBeginInfo = new safe_VkCommandBufferBeginInfo(pBeginInfo);
             if (local_pBeginInfo->pInheritanceInfo) {
                 if (pBeginInfo->pInheritanceInfo->renderPass) {
-                    local_pBeginInfo->pInheritanceInfo->renderPass = Unwrap(dev_data, pBeginInfo->pInheritanceInfo->renderPass);
+                    local_pBeginInfo->pInheritanceInfo->renderPass = Unwrap(pBeginInfo->pInheritanceInfo->renderPass);
                 }
                 if (pBeginInfo->pInheritanceInfo->framebuffer) {
-                    local_pBeginInfo->pInheritanceInfo->framebuffer = Unwrap(dev_data, pBeginInfo->pInheritanceInfo->framebuffer);
+                    local_pBeginInfo->pInheritanceInfo->framebuffer = Unwrap(pBeginInfo->pInheritanceInfo->framebuffer);
                 }
             }
         }
@@ -1745,7 +1734,7 @@ VKAPI_ATTR void VKAPI_CALL CmdBindPipeline(
     layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(commandBuffer), layer_data_map);
     {
         std::lock_guard<std::mutex> lock(global_lock);
-        pipeline = Unwrap(dev_data, pipeline);
+        pipeline = Unwrap(pipeline);
     }
     dev_data->dispatch_table.CmdBindPipeline(commandBuffer, pipelineBindPoint, pipeline);
 
@@ -1765,11 +1754,11 @@ VKAPI_ATTR void VKAPI_CALL CmdBindDescriptorSets(
     VkDescriptorSet *local_pDescriptorSets = NULL;
     {
         std::lock_guard<std::mutex> lock(global_lock);
-        layout = Unwrap(dev_data, layout);
+        layout = Unwrap(layout);
         if (pDescriptorSets) {
             local_pDescriptorSets = new VkDescriptorSet[descriptorSetCount];
             for (uint32_t index0 = 0; index0 < descriptorSetCount; ++index0) {
-                local_pDescriptorSets[index0] = Unwrap(dev_data, pDescriptorSets[index0]);
+                local_pDescriptorSets[index0] = Unwrap(pDescriptorSets[index0]);
             }
         }
     }
@@ -1787,7 +1776,7 @@ VKAPI_ATTR void VKAPI_CALL CmdBindIndexBuffer(
     layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(commandBuffer), layer_data_map);
     {
         std::lock_guard<std::mutex> lock(global_lock);
-        buffer = Unwrap(dev_data, buffer);
+        buffer = Unwrap(buffer);
     }
     dev_data->dispatch_table.CmdBindIndexBuffer(commandBuffer, buffer, offset, indexType);
 
@@ -1807,7 +1796,7 @@ VKAPI_ATTR void VKAPI_CALL CmdBindVertexBuffers(
         if (pBuffers) {
             local_pBuffers = new VkBuffer[bindingCount];
             for (uint32_t index0 = 0; index0 < bindingCount; ++index0) {
-                local_pBuffers[index0] = Unwrap(dev_data, pBuffers[index0]);
+                local_pBuffers[index0] = Unwrap(pBuffers[index0]);
             }
         }
     }
@@ -1826,7 +1815,7 @@ VKAPI_ATTR void VKAPI_CALL CmdDrawIndirect(
     layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(commandBuffer), layer_data_map);
     {
         std::lock_guard<std::mutex> lock(global_lock);
-        buffer = Unwrap(dev_data, buffer);
+        buffer = Unwrap(buffer);
     }
     dev_data->dispatch_table.CmdDrawIndirect(commandBuffer, buffer, offset, drawCount, stride);
 
@@ -1842,7 +1831,7 @@ VKAPI_ATTR void VKAPI_CALL CmdDrawIndexedIndirect(
     layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(commandBuffer), layer_data_map);
     {
         std::lock_guard<std::mutex> lock(global_lock);
-        buffer = Unwrap(dev_data, buffer);
+        buffer = Unwrap(buffer);
     }
     dev_data->dispatch_table.CmdDrawIndexedIndirect(commandBuffer, buffer, offset, drawCount, stride);
 
@@ -1856,7 +1845,7 @@ VKAPI_ATTR void VKAPI_CALL CmdDispatchIndirect(
     layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(commandBuffer), layer_data_map);
     {
         std::lock_guard<std::mutex> lock(global_lock);
-        buffer = Unwrap(dev_data, buffer);
+        buffer = Unwrap(buffer);
     }
     dev_data->dispatch_table.CmdDispatchIndirect(commandBuffer, buffer, offset);
 
@@ -1872,8 +1861,8 @@ VKAPI_ATTR void VKAPI_CALL CmdCopyBuffer(
     layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(commandBuffer), layer_data_map);
     {
         std::lock_guard<std::mutex> lock(global_lock);
-        srcBuffer = Unwrap(dev_data, srcBuffer);
-        dstBuffer = Unwrap(dev_data, dstBuffer);
+        srcBuffer = Unwrap(srcBuffer);
+        dstBuffer = Unwrap(dstBuffer);
     }
     dev_data->dispatch_table.CmdCopyBuffer(commandBuffer, srcBuffer, dstBuffer, regionCount, pRegions);
 
@@ -1891,8 +1880,8 @@ VKAPI_ATTR void VKAPI_CALL CmdCopyImage(
     layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(commandBuffer), layer_data_map);
     {
         std::lock_guard<std::mutex> lock(global_lock);
-        srcImage = Unwrap(dev_data, srcImage);
-        dstImage = Unwrap(dev_data, dstImage);
+        srcImage = Unwrap(srcImage);
+        dstImage = Unwrap(dstImage);
     }
     dev_data->dispatch_table.CmdCopyImage(commandBuffer, srcImage, srcImageLayout, dstImage, dstImageLayout, regionCount, pRegions);
 
@@ -1911,8 +1900,8 @@ VKAPI_ATTR void VKAPI_CALL CmdBlitImage(
     layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(commandBuffer), layer_data_map);
     {
         std::lock_guard<std::mutex> lock(global_lock);
-        srcImage = Unwrap(dev_data, srcImage);
-        dstImage = Unwrap(dev_data, dstImage);
+        srcImage = Unwrap(srcImage);
+        dstImage = Unwrap(dstImage);
     }
     dev_data->dispatch_table.CmdBlitImage(commandBuffer, srcImage, srcImageLayout, dstImage, dstImageLayout, regionCount, pRegions, filter);
 
@@ -1929,8 +1918,8 @@ VKAPI_ATTR void VKAPI_CALL CmdCopyBufferToImage(
     layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(commandBuffer), layer_data_map);
     {
         std::lock_guard<std::mutex> lock(global_lock);
-        srcBuffer = Unwrap(dev_data, srcBuffer);
-        dstImage = Unwrap(dev_data, dstImage);
+        srcBuffer = Unwrap(srcBuffer);
+        dstImage = Unwrap(dstImage);
     }
     dev_data->dispatch_table.CmdCopyBufferToImage(commandBuffer, srcBuffer, dstImage, dstImageLayout, regionCount, pRegions);
 
@@ -1947,8 +1936,8 @@ VKAPI_ATTR void VKAPI_CALL CmdCopyImageToBuffer(
     layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(commandBuffer), layer_data_map);
     {
         std::lock_guard<std::mutex> lock(global_lock);
-        srcImage = Unwrap(dev_data, srcImage);
-        dstBuffer = Unwrap(dev_data, dstBuffer);
+        srcImage = Unwrap(srcImage);
+        dstBuffer = Unwrap(dstBuffer);
     }
     dev_data->dispatch_table.CmdCopyImageToBuffer(commandBuffer, srcImage, srcImageLayout, dstBuffer, regionCount, pRegions);
 
@@ -1964,7 +1953,7 @@ VKAPI_ATTR void VKAPI_CALL CmdUpdateBuffer(
     layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(commandBuffer), layer_data_map);
     {
         std::lock_guard<std::mutex> lock(global_lock);
-        dstBuffer = Unwrap(dev_data, dstBuffer);
+        dstBuffer = Unwrap(dstBuffer);
     }
     dev_data->dispatch_table.CmdUpdateBuffer(commandBuffer, dstBuffer, dstOffset, dataSize, pData);
 
@@ -1980,7 +1969,7 @@ VKAPI_ATTR void VKAPI_CALL CmdFillBuffer(
     layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(commandBuffer), layer_data_map);
     {
         std::lock_guard<std::mutex> lock(global_lock);
-        dstBuffer = Unwrap(dev_data, dstBuffer);
+        dstBuffer = Unwrap(dstBuffer);
     }
     dev_data->dispatch_table.CmdFillBuffer(commandBuffer, dstBuffer, dstOffset, size, data);
 
@@ -1997,7 +1986,7 @@ VKAPI_ATTR void VKAPI_CALL CmdClearColorImage(
     layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(commandBuffer), layer_data_map);
     {
         std::lock_guard<std::mutex> lock(global_lock);
-        image = Unwrap(dev_data, image);
+        image = Unwrap(image);
     }
     dev_data->dispatch_table.CmdClearColorImage(commandBuffer, image, imageLayout, pColor, rangeCount, pRanges);
 
@@ -2014,7 +2003,7 @@ VKAPI_ATTR void VKAPI_CALL CmdClearDepthStencilImage(
     layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(commandBuffer), layer_data_map);
     {
         std::lock_guard<std::mutex> lock(global_lock);
-        image = Unwrap(dev_data, image);
+        image = Unwrap(image);
     }
     dev_data->dispatch_table.CmdClearDepthStencilImage(commandBuffer, image, imageLayout, pDepthStencil, rangeCount, pRanges);
 
@@ -2032,8 +2021,8 @@ VKAPI_ATTR void VKAPI_CALL CmdResolveImage(
     layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(commandBuffer), layer_data_map);
     {
         std::lock_guard<std::mutex> lock(global_lock);
-        srcImage = Unwrap(dev_data, srcImage);
-        dstImage = Unwrap(dev_data, dstImage);
+        srcImage = Unwrap(srcImage);
+        dstImage = Unwrap(dstImage);
     }
     dev_data->dispatch_table.CmdResolveImage(commandBuffer, srcImage, srcImageLayout, dstImage, dstImageLayout, regionCount, pRegions);
 
@@ -2047,7 +2036,7 @@ VKAPI_ATTR void VKAPI_CALL CmdSetEvent(
     layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(commandBuffer), layer_data_map);
     {
         std::lock_guard<std::mutex> lock(global_lock);
-        event = Unwrap(dev_data, event);
+        event = Unwrap(event);
     }
     dev_data->dispatch_table.CmdSetEvent(commandBuffer, event, stageMask);
 
@@ -2061,7 +2050,7 @@ VKAPI_ATTR void VKAPI_CALL CmdResetEvent(
     layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(commandBuffer), layer_data_map);
     {
         std::lock_guard<std::mutex> lock(global_lock);
-        event = Unwrap(dev_data, event);
+        event = Unwrap(event);
     }
     dev_data->dispatch_table.CmdResetEvent(commandBuffer, event, stageMask);
 
@@ -2089,7 +2078,7 @@ VKAPI_ATTR void VKAPI_CALL CmdWaitEvents(
         if (pEvents) {
             local_pEvents = new VkEvent[eventCount];
             for (uint32_t index0 = 0; index0 < eventCount; ++index0) {
-                local_pEvents[index0] = Unwrap(dev_data, pEvents[index0]);
+                local_pEvents[index0] = Unwrap(pEvents[index0]);
             }
         }
         if (pBufferMemoryBarriers) {
@@ -2097,7 +2086,7 @@ VKAPI_ATTR void VKAPI_CALL CmdWaitEvents(
             for (uint32_t index0 = 0; index0 < bufferMemoryBarrierCount; ++index0) {
                 local_pBufferMemoryBarriers[index0].initialize(&pBufferMemoryBarriers[index0]);
                 if (pBufferMemoryBarriers[index0].buffer) {
-                    local_pBufferMemoryBarriers[index0].buffer = Unwrap(dev_data, pBufferMemoryBarriers[index0].buffer);
+                    local_pBufferMemoryBarriers[index0].buffer = Unwrap(pBufferMemoryBarriers[index0].buffer);
                 }
             }
         }
@@ -2106,7 +2095,7 @@ VKAPI_ATTR void VKAPI_CALL CmdWaitEvents(
             for (uint32_t index0 = 0; index0 < imageMemoryBarrierCount; ++index0) {
                 local_pImageMemoryBarriers[index0].initialize(&pImageMemoryBarriers[index0]);
                 if (pImageMemoryBarriers[index0].image) {
-                    local_pImageMemoryBarriers[index0].image = Unwrap(dev_data, pImageMemoryBarriers[index0].image);
+                    local_pImageMemoryBarriers[index0].image = Unwrap(pImageMemoryBarriers[index0].image);
                 }
             }
         }
@@ -2144,7 +2133,7 @@ VKAPI_ATTR void VKAPI_CALL CmdPipelineBarrier(
             for (uint32_t index0 = 0; index0 < bufferMemoryBarrierCount; ++index0) {
                 local_pBufferMemoryBarriers[index0].initialize(&pBufferMemoryBarriers[index0]);
                 if (pBufferMemoryBarriers[index0].buffer) {
-                    local_pBufferMemoryBarriers[index0].buffer = Unwrap(dev_data, pBufferMemoryBarriers[index0].buffer);
+                    local_pBufferMemoryBarriers[index0].buffer = Unwrap(pBufferMemoryBarriers[index0].buffer);
                 }
             }
         }
@@ -2153,7 +2142,7 @@ VKAPI_ATTR void VKAPI_CALL CmdPipelineBarrier(
             for (uint32_t index0 = 0; index0 < imageMemoryBarrierCount; ++index0) {
                 local_pImageMemoryBarriers[index0].initialize(&pImageMemoryBarriers[index0]);
                 if (pImageMemoryBarriers[index0].image) {
-                    local_pImageMemoryBarriers[index0].image = Unwrap(dev_data, pImageMemoryBarriers[index0].image);
+                    local_pImageMemoryBarriers[index0].image = Unwrap(pImageMemoryBarriers[index0].image);
                 }
             }
         }
@@ -2176,7 +2165,7 @@ VKAPI_ATTR void VKAPI_CALL CmdBeginQuery(
     layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(commandBuffer), layer_data_map);
     {
         std::lock_guard<std::mutex> lock(global_lock);
-        queryPool = Unwrap(dev_data, queryPool);
+        queryPool = Unwrap(queryPool);
     }
     dev_data->dispatch_table.CmdBeginQuery(commandBuffer, queryPool, query, flags);
 
@@ -2190,7 +2179,7 @@ VKAPI_ATTR void VKAPI_CALL CmdEndQuery(
     layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(commandBuffer), layer_data_map);
     {
         std::lock_guard<std::mutex> lock(global_lock);
-        queryPool = Unwrap(dev_data, queryPool);
+        queryPool = Unwrap(queryPool);
     }
     dev_data->dispatch_table.CmdEndQuery(commandBuffer, queryPool, query);
 
@@ -2205,7 +2194,7 @@ VKAPI_ATTR void VKAPI_CALL CmdResetQueryPool(
     layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(commandBuffer), layer_data_map);
     {
         std::lock_guard<std::mutex> lock(global_lock);
-        queryPool = Unwrap(dev_data, queryPool);
+        queryPool = Unwrap(queryPool);
     }
     dev_data->dispatch_table.CmdResetQueryPool(commandBuffer, queryPool, firstQuery, queryCount);
 
@@ -2220,7 +2209,7 @@ VKAPI_ATTR void VKAPI_CALL CmdWriteTimestamp(
     layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(commandBuffer), layer_data_map);
     {
         std::lock_guard<std::mutex> lock(global_lock);
-        queryPool = Unwrap(dev_data, queryPool);
+        queryPool = Unwrap(queryPool);
     }
     dev_data->dispatch_table.CmdWriteTimestamp(commandBuffer, pipelineStage, queryPool, query);
 
@@ -2239,8 +2228,8 @@ VKAPI_ATTR void VKAPI_CALL CmdCopyQueryPoolResults(
     layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(commandBuffer), layer_data_map);
     {
         std::lock_guard<std::mutex> lock(global_lock);
-        queryPool = Unwrap(dev_data, queryPool);
-        dstBuffer = Unwrap(dev_data, dstBuffer);
+        queryPool = Unwrap(queryPool);
+        dstBuffer = Unwrap(dstBuffer);
     }
     dev_data->dispatch_table.CmdCopyQueryPoolResults(commandBuffer, queryPool, firstQuery, queryCount, dstBuffer, dstOffset, stride, flags);
 
@@ -2257,7 +2246,7 @@ VKAPI_ATTR void VKAPI_CALL CmdPushConstants(
     layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(commandBuffer), layer_data_map);
     {
         std::lock_guard<std::mutex> lock(global_lock);
-        layout = Unwrap(dev_data, layout);
+        layout = Unwrap(layout);
     }
     dev_data->dispatch_table.CmdPushConstants(commandBuffer, layout, stageFlags, offset, size, pValues);
 
@@ -2275,10 +2264,10 @@ VKAPI_ATTR void VKAPI_CALL CmdBeginRenderPass(
         if (pRenderPassBegin) {
             local_pRenderPassBegin = new safe_VkRenderPassBeginInfo(pRenderPassBegin);
             if (pRenderPassBegin->renderPass) {
-                local_pRenderPassBegin->renderPass = Unwrap(dev_data, pRenderPassBegin->renderPass);
+                local_pRenderPassBegin->renderPass = Unwrap(pRenderPassBegin->renderPass);
             }
             if (pRenderPassBegin->framebuffer) {
-                local_pRenderPassBegin->framebuffer = Unwrap(dev_data, pRenderPassBegin->framebuffer);
+                local_pRenderPassBegin->framebuffer = Unwrap(pRenderPassBegin->framebuffer);
             }
         }
     }
@@ -2296,8 +2285,8 @@ VKAPI_ATTR void VKAPI_CALL DestroySurfaceKHR(
     instance_layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(instance), instance_layer_data_map);
     std::unique_lock<std::mutex> lock(global_lock);
     uint64_t surface_id = reinterpret_cast<uint64_t &>(surface);
-    surface = (VkSurfaceKHR)dev_data->unique_id_mapping[surface_id];
-    dev_data->unique_id_mapping.erase(surface_id);
+    surface = (VkSurfaceKHR)unique_id_mapping[surface_id];
+    unique_id_mapping.erase(surface_id);
     lock.unlock();
     dev_data->dispatch_table.DestroySurfaceKHR(instance, surface, pAllocator);
 
@@ -2312,7 +2301,7 @@ VKAPI_ATTR VkResult VKAPI_CALL GetPhysicalDeviceSurfaceSupportKHR(
     instance_layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(physicalDevice), instance_layer_data_map);
     {
         std::lock_guard<std::mutex> lock(global_lock);
-        surface = Unwrap(dev_data, surface);
+        surface = Unwrap(surface);
     }
     VkResult result = dev_data->dispatch_table.GetPhysicalDeviceSurfaceSupportKHR(physicalDevice, queueFamilyIndex, surface, pSupported);
 
@@ -2327,7 +2316,7 @@ VKAPI_ATTR VkResult VKAPI_CALL GetPhysicalDeviceSurfaceCapabilitiesKHR(
     instance_layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(physicalDevice), instance_layer_data_map);
     {
         std::lock_guard<std::mutex> lock(global_lock);
-        surface = Unwrap(dev_data, surface);
+        surface = Unwrap(surface);
     }
     VkResult result = dev_data->dispatch_table.GetPhysicalDeviceSurfaceCapabilitiesKHR(physicalDevice, surface, pSurfaceCapabilities);
 
@@ -2343,7 +2332,7 @@ VKAPI_ATTR VkResult VKAPI_CALL GetPhysicalDeviceSurfaceFormatsKHR(
     instance_layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(physicalDevice), instance_layer_data_map);
     {
         std::lock_guard<std::mutex> lock(global_lock);
-        surface = Unwrap(dev_data, surface);
+        surface = Unwrap(surface);
     }
     VkResult result = dev_data->dispatch_table.GetPhysicalDeviceSurfaceFormatsKHR(physicalDevice, surface, pSurfaceFormatCount, pSurfaceFormats);
 
@@ -2359,7 +2348,7 @@ VKAPI_ATTR VkResult VKAPI_CALL GetPhysicalDeviceSurfacePresentModesKHR(
     instance_layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(physicalDevice), instance_layer_data_map);
     {
         std::lock_guard<std::mutex> lock(global_lock);
-        surface = Unwrap(dev_data, surface);
+        surface = Unwrap(surface);
     }
     VkResult result = dev_data->dispatch_table.GetPhysicalDeviceSurfacePresentModesKHR(physicalDevice, surface, pPresentModeCount, pPresentModes);
 
@@ -2373,20 +2362,11 @@ VKAPI_ATTR VkResult VKAPI_CALL CreateSwapchainKHR(
     const VkAllocationCallbacks*                pAllocator,
     VkSwapchainKHR*                             pSwapchain);
 
+// Declare only
 VKAPI_ATTR void VKAPI_CALL DestroySwapchainKHR(
     VkDevice                                    device,
     VkSwapchainKHR                              swapchain,
-    const VkAllocationCallbacks*                pAllocator)
-{
-    layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(device), layer_data_map);
-    std::unique_lock<std::mutex> lock(global_lock);
-    uint64_t swapchain_id = reinterpret_cast<uint64_t &>(swapchain);
-    swapchain = (VkSwapchainKHR)dev_data->unique_id_mapping[swapchain_id];
-    dev_data->unique_id_mapping.erase(swapchain_id);
-    lock.unlock();
-    dev_data->dispatch_table.DestroySwapchainKHR(device, swapchain, pAllocator);
-
-}
+    const VkAllocationCallbacks*                pAllocator);
 
 // Declare only
 VKAPI_ATTR VkResult VKAPI_CALL GetSwapchainImagesKHR(
@@ -2406,9 +2386,9 @@ VKAPI_ATTR VkResult VKAPI_CALL AcquireNextImageKHR(
     layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(device), layer_data_map);
     {
         std::lock_guard<std::mutex> lock(global_lock);
-        swapchain = Unwrap(dev_data, swapchain);
-        semaphore = Unwrap(dev_data, semaphore);
-        fence = Unwrap(dev_data, fence);
+        swapchain = Unwrap(swapchain);
+        semaphore = Unwrap(semaphore);
+        fence = Unwrap(fence);
     }
     VkResult result = dev_data->dispatch_table.AcquireNextImageKHR(device, swapchain, timeout, semaphore, fence, pImageIndex);
 
@@ -2431,7 +2411,7 @@ VKAPI_ATTR VkResult VKAPI_CALL CreateDisplayModeKHR(
     VkResult result = dev_data->dispatch_table.CreateDisplayModeKHR(physicalDevice, display, pCreateInfo, pAllocator, pMode);
     if (VK_SUCCESS == result) {
         std::lock_guard<std::mutex> lock(global_lock);
-        *pMode = WrapNew(dev_data, *pMode);
+        *pMode = WrapNew(*pMode);
     }
     return result;
 }
@@ -2449,7 +2429,7 @@ VKAPI_ATTR VkResult VKAPI_CALL CreateDisplayPlaneSurfaceKHR(
         if (pCreateInfo) {
             local_pCreateInfo = new safe_VkDisplaySurfaceCreateInfoKHR(pCreateInfo);
             if (pCreateInfo->displayMode) {
-                local_pCreateInfo->displayMode = Unwrap(dev_data, pCreateInfo->displayMode);
+                local_pCreateInfo->displayMode = Unwrap(pCreateInfo->displayMode);
             }
         }
     }
@@ -2459,7 +2439,7 @@ VKAPI_ATTR VkResult VKAPI_CALL CreateDisplayPlaneSurfaceKHR(
     }
     if (VK_SUCCESS == result) {
         std::lock_guard<std::mutex> lock(global_lock);
-        *pSurface = WrapNew(dev_data, *pSurface);
+        *pSurface = WrapNew(*pSurface);
     }
     return result;
 }
@@ -2484,7 +2464,7 @@ VKAPI_ATTR VkResult VKAPI_CALL CreateXlibSurfaceKHR(
     VkResult result = dev_data->dispatch_table.CreateXlibSurfaceKHR(instance, pCreateInfo, pAllocator, pSurface);
     if (VK_SUCCESS == result) {
         std::lock_guard<std::mutex> lock(global_lock);
-        *pSurface = WrapNew(dev_data, *pSurface);
+        *pSurface = WrapNew(*pSurface);
     }
     return result;
 }
@@ -2502,7 +2482,7 @@ VKAPI_ATTR VkResult VKAPI_CALL CreateXcbSurfaceKHR(
     VkResult result = dev_data->dispatch_table.CreateXcbSurfaceKHR(instance, pCreateInfo, pAllocator, pSurface);
     if (VK_SUCCESS == result) {
         std::lock_guard<std::mutex> lock(global_lock);
-        *pSurface = WrapNew(dev_data, *pSurface);
+        *pSurface = WrapNew(*pSurface);
     }
     return result;
 }
@@ -2520,7 +2500,7 @@ VKAPI_ATTR VkResult VKAPI_CALL CreateWaylandSurfaceKHR(
     VkResult result = dev_data->dispatch_table.CreateWaylandSurfaceKHR(instance, pCreateInfo, pAllocator, pSurface);
     if (VK_SUCCESS == result) {
         std::lock_guard<std::mutex> lock(global_lock);
-        *pSurface = WrapNew(dev_data, *pSurface);
+        *pSurface = WrapNew(*pSurface);
     }
     return result;
 }
@@ -2538,7 +2518,7 @@ VKAPI_ATTR VkResult VKAPI_CALL CreateMirSurfaceKHR(
     VkResult result = dev_data->dispatch_table.CreateMirSurfaceKHR(instance, pCreateInfo, pAllocator, pSurface);
     if (VK_SUCCESS == result) {
         std::lock_guard<std::mutex> lock(global_lock);
-        *pSurface = WrapNew(dev_data, *pSurface);
+        *pSurface = WrapNew(*pSurface);
     }
     return result;
 }
@@ -2556,7 +2536,7 @@ VKAPI_ATTR VkResult VKAPI_CALL CreateAndroidSurfaceKHR(
     VkResult result = dev_data->dispatch_table.CreateAndroidSurfaceKHR(instance, pCreateInfo, pAllocator, pSurface);
     if (VK_SUCCESS == result) {
         std::lock_guard<std::mutex> lock(global_lock);
-        *pSurface = WrapNew(dev_data, *pSurface);
+        *pSurface = WrapNew(*pSurface);
     }
     return result;
 }
@@ -2574,7 +2554,7 @@ VKAPI_ATTR VkResult VKAPI_CALL CreateWin32SurfaceKHR(
     VkResult result = dev_data->dispatch_table.CreateWin32SurfaceKHR(instance, pCreateInfo, pAllocator, pSurface);
     if (VK_SUCCESS == result) {
         std::lock_guard<std::mutex> lock(global_lock);
-        *pSurface = WrapNew(dev_data, *pSurface);
+        *pSurface = WrapNew(*pSurface);
     }
     return result;
 }
@@ -2588,7 +2568,7 @@ VKAPI_ATTR void VKAPI_CALL TrimCommandPoolKHR(
     layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(device), layer_data_map);
     {
         std::lock_guard<std::mutex> lock(global_lock);
-        commandPool = Unwrap(dev_data, commandPool);
+        commandPool = Unwrap(commandPool);
     }
     dev_data->dispatch_table.TrimCommandPoolKHR(device, commandPool, flags);
 
@@ -2608,7 +2588,7 @@ VKAPI_ATTR VkResult VKAPI_CALL GetMemoryWin32HandleKHR(
         if (pGetWin32HandleInfo) {
             local_pGetWin32HandleInfo = new safe_VkMemoryGetWin32HandleInfoKHR(pGetWin32HandleInfo);
             if (pGetWin32HandleInfo->memory) {
-                local_pGetWin32HandleInfo->memory = Unwrap(dev_data, pGetWin32HandleInfo->memory);
+                local_pGetWin32HandleInfo->memory = Unwrap(pGetWin32HandleInfo->memory);
             }
         }
     }
@@ -2632,7 +2612,7 @@ VKAPI_ATTR VkResult VKAPI_CALL GetMemoryFdKHR(
         if (pGetFdInfo) {
             local_pGetFdInfo = new safe_VkMemoryGetFdInfoKHR(pGetFdInfo);
             if (pGetFdInfo->memory) {
-                local_pGetFdInfo->memory = Unwrap(dev_data, pGetFdInfo->memory);
+                local_pGetFdInfo->memory = Unwrap(pGetFdInfo->memory);
             }
         }
     }
@@ -2656,7 +2636,7 @@ VKAPI_ATTR VkResult VKAPI_CALL ImportSemaphoreWin32HandleKHR(
         if (pImportSemaphoreWin32HandleInfo) {
             local_pImportSemaphoreWin32HandleInfo = new safe_VkImportSemaphoreWin32HandleInfoKHR(pImportSemaphoreWin32HandleInfo);
             if (pImportSemaphoreWin32HandleInfo->semaphore) {
-                local_pImportSemaphoreWin32HandleInfo->semaphore = Unwrap(dev_data, pImportSemaphoreWin32HandleInfo->semaphore);
+                local_pImportSemaphoreWin32HandleInfo->semaphore = Unwrap(pImportSemaphoreWin32HandleInfo->semaphore);
             }
         }
     }
@@ -2682,7 +2662,7 @@ VKAPI_ATTR VkResult VKAPI_CALL GetSemaphoreWin32HandleKHR(
         if (pGetWin32HandleInfo) {
             local_pGetWin32HandleInfo = new safe_VkSemaphoreGetWin32HandleInfoKHR(pGetWin32HandleInfo);
             if (pGetWin32HandleInfo->semaphore) {
-                local_pGetWin32HandleInfo->semaphore = Unwrap(dev_data, pGetWin32HandleInfo->semaphore);
+                local_pGetWin32HandleInfo->semaphore = Unwrap(pGetWin32HandleInfo->semaphore);
             }
         }
     }
@@ -2705,7 +2685,7 @@ VKAPI_ATTR VkResult VKAPI_CALL ImportSemaphoreFdKHR(
         if (pImportSemaphoreFdInfo) {
             local_pImportSemaphoreFdInfo = new safe_VkImportSemaphoreFdInfoKHR(pImportSemaphoreFdInfo);
             if (pImportSemaphoreFdInfo->semaphore) {
-                local_pImportSemaphoreFdInfo->semaphore = Unwrap(dev_data, pImportSemaphoreFdInfo->semaphore);
+                local_pImportSemaphoreFdInfo->semaphore = Unwrap(pImportSemaphoreFdInfo->semaphore);
             }
         }
     }
@@ -2728,7 +2708,7 @@ VKAPI_ATTR VkResult VKAPI_CALL GetSemaphoreFdKHR(
         if (pGetFdInfo) {
             local_pGetFdInfo = new safe_VkSemaphoreGetFdInfoKHR(pGetFdInfo);
             if (pGetFdInfo->semaphore) {
-                local_pGetFdInfo->semaphore = Unwrap(dev_data, pGetFdInfo->semaphore);
+                local_pGetFdInfo->semaphore = Unwrap(pGetFdInfo->semaphore);
             }
         }
     }
@@ -2751,34 +2731,34 @@ VKAPI_ATTR void VKAPI_CALL CmdPushDescriptorSetKHR(
     safe_VkWriteDescriptorSet *local_pDescriptorWrites = NULL;
     {
         std::lock_guard<std::mutex> lock(global_lock);
-        layout = Unwrap(dev_data, layout);
+        layout = Unwrap(layout);
         if (pDescriptorWrites) {
             local_pDescriptorWrites = new safe_VkWriteDescriptorSet[descriptorWriteCount];
             for (uint32_t index0 = 0; index0 < descriptorWriteCount; ++index0) {
                 local_pDescriptorWrites[index0].initialize(&pDescriptorWrites[index0]);
                 if (pDescriptorWrites[index0].dstSet) {
-                    local_pDescriptorWrites[index0].dstSet = Unwrap(dev_data, pDescriptorWrites[index0].dstSet);
+                    local_pDescriptorWrites[index0].dstSet = Unwrap(pDescriptorWrites[index0].dstSet);
                 }
                 if (local_pDescriptorWrites[index0].pImageInfo) {
                     for (uint32_t index1 = 0; index1 < local_pDescriptorWrites[index0].descriptorCount; ++index1) {
                         if (pDescriptorWrites[index0].pImageInfo[index1].sampler) {
-                            local_pDescriptorWrites[index0].pImageInfo[index1].sampler = Unwrap(dev_data, pDescriptorWrites[index0].pImageInfo[index1].sampler);
+                            local_pDescriptorWrites[index0].pImageInfo[index1].sampler = Unwrap(pDescriptorWrites[index0].pImageInfo[index1].sampler);
                         }
                         if (pDescriptorWrites[index0].pImageInfo[index1].imageView) {
-                            local_pDescriptorWrites[index0].pImageInfo[index1].imageView = Unwrap(dev_data, pDescriptorWrites[index0].pImageInfo[index1].imageView);
+                            local_pDescriptorWrites[index0].pImageInfo[index1].imageView = Unwrap(pDescriptorWrites[index0].pImageInfo[index1].imageView);
                         }
                     }
                 }
                 if (local_pDescriptorWrites[index0].pBufferInfo) {
                     for (uint32_t index1 = 0; index1 < local_pDescriptorWrites[index0].descriptorCount; ++index1) {
                         if (pDescriptorWrites[index0].pBufferInfo[index1].buffer) {
-                            local_pDescriptorWrites[index0].pBufferInfo[index1].buffer = Unwrap(dev_data, pDescriptorWrites[index0].pBufferInfo[index1].buffer);
+                            local_pDescriptorWrites[index0].pBufferInfo[index1].buffer = Unwrap(pDescriptorWrites[index0].pBufferInfo[index1].buffer);
                         }
                     }
                 }
                 if (local_pDescriptorWrites[index0].pTexelBufferView) {
                     for (uint32_t index1 = 0; index1 < local_pDescriptorWrites[index0].descriptorCount; ++index1) {
-                        local_pDescriptorWrites[index0].pTexelBufferView[index1] = Unwrap(dev_data, local_pDescriptorWrites[index0].pTexelBufferView[index1]);
+                        local_pDescriptorWrites[index0].pTexelBufferView[index1] = Unwrap(local_pDescriptorWrites[index0].pTexelBufferView[index1]);
                     }
                 }
             }
@@ -2825,7 +2805,7 @@ VKAPI_ATTR VkResult VKAPI_CALL GetSwapchainStatusKHR(
     layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(device), layer_data_map);
     {
         std::lock_guard<std::mutex> lock(global_lock);
-        swapchain = Unwrap(dev_data, swapchain);
+        swapchain = Unwrap(swapchain);
     }
     VkResult result = dev_data->dispatch_table.GetSwapchainStatusKHR(device, swapchain);
 
@@ -2845,7 +2825,7 @@ VKAPI_ATTR VkResult VKAPI_CALL ImportFenceWin32HandleKHR(
         if (pImportFenceWin32HandleInfo) {
             local_pImportFenceWin32HandleInfo = new safe_VkImportFenceWin32HandleInfoKHR(pImportFenceWin32HandleInfo);
             if (pImportFenceWin32HandleInfo->fence) {
-                local_pImportFenceWin32HandleInfo->fence = Unwrap(dev_data, pImportFenceWin32HandleInfo->fence);
+                local_pImportFenceWin32HandleInfo->fence = Unwrap(pImportFenceWin32HandleInfo->fence);
             }
         }
     }
@@ -2871,7 +2851,7 @@ VKAPI_ATTR VkResult VKAPI_CALL GetFenceWin32HandleKHR(
         if (pGetWin32HandleInfo) {
             local_pGetWin32HandleInfo = new safe_VkFenceGetWin32HandleInfoKHR(pGetWin32HandleInfo);
             if (pGetWin32HandleInfo->fence) {
-                local_pGetWin32HandleInfo->fence = Unwrap(dev_data, pGetWin32HandleInfo->fence);
+                local_pGetWin32HandleInfo->fence = Unwrap(pGetWin32HandleInfo->fence);
             }
         }
     }
@@ -2894,7 +2874,7 @@ VKAPI_ATTR VkResult VKAPI_CALL ImportFenceFdKHR(
         if (pImportFenceFdInfo) {
             local_pImportFenceFdInfo = new safe_VkImportFenceFdInfoKHR(pImportFenceFdInfo);
             if (pImportFenceFdInfo->fence) {
-                local_pImportFenceFdInfo->fence = Unwrap(dev_data, pImportFenceFdInfo->fence);
+                local_pImportFenceFdInfo->fence = Unwrap(pImportFenceFdInfo->fence);
             }
         }
     }
@@ -2917,7 +2897,7 @@ VKAPI_ATTR VkResult VKAPI_CALL GetFenceFdKHR(
         if (pGetFdInfo) {
             local_pGetFdInfo = new safe_VkFenceGetFdInfoKHR(pGetFdInfo);
             if (pGetFdInfo->fence) {
-                local_pGetFdInfo->fence = Unwrap(dev_data, pGetFdInfo->fence);
+                local_pGetFdInfo->fence = Unwrap(pGetFdInfo->fence);
             }
         }
     }
@@ -2940,7 +2920,7 @@ VKAPI_ATTR VkResult VKAPI_CALL GetPhysicalDeviceSurfaceCapabilities2KHR(
         if (pSurfaceInfo) {
             local_pSurfaceInfo = new safe_VkPhysicalDeviceSurfaceInfo2KHR(pSurfaceInfo);
             if (pSurfaceInfo->surface) {
-                local_pSurfaceInfo->surface = Unwrap(dev_data, pSurfaceInfo->surface);
+                local_pSurfaceInfo->surface = Unwrap(pSurfaceInfo->surface);
             }
         }
     }
@@ -2964,7 +2944,7 @@ VKAPI_ATTR VkResult VKAPI_CALL GetPhysicalDeviceSurfaceFormats2KHR(
         if (pSurfaceInfo) {
             local_pSurfaceInfo = new safe_VkPhysicalDeviceSurfaceInfo2KHR(pSurfaceInfo);
             if (pSurfaceInfo->surface) {
-                local_pSurfaceInfo->surface = Unwrap(dev_data, pSurfaceInfo->surface);
+                local_pSurfaceInfo->surface = Unwrap(pSurfaceInfo->surface);
             }
         }
     }
@@ -2987,7 +2967,7 @@ VKAPI_ATTR void VKAPI_CALL GetImageMemoryRequirements2KHR(
         if (pInfo) {
             local_pInfo = new safe_VkImageMemoryRequirementsInfo2KHR(pInfo);
             if (pInfo->image) {
-                local_pInfo->image = Unwrap(dev_data, pInfo->image);
+                local_pInfo->image = Unwrap(pInfo->image);
             }
         }
     }
@@ -3009,7 +2989,7 @@ VKAPI_ATTR void VKAPI_CALL GetBufferMemoryRequirements2KHR(
         if (pInfo) {
             local_pInfo = new safe_VkBufferMemoryRequirementsInfo2KHR(pInfo);
             if (pInfo->buffer) {
-                local_pInfo->buffer = Unwrap(dev_data, pInfo->buffer);
+                local_pInfo->buffer = Unwrap(pInfo->buffer);
             }
         }
     }
@@ -3032,7 +3012,7 @@ VKAPI_ATTR void VKAPI_CALL GetImageSparseMemoryRequirements2KHR(
         if (pInfo) {
             local_pInfo = new safe_VkImageSparseMemoryRequirementsInfo2KHR(pInfo);
             if (pInfo->image) {
-                local_pInfo->image = Unwrap(dev_data, pInfo->image);
+                local_pInfo->image = Unwrap(pInfo->image);
             }
         }
     }
@@ -3052,7 +3032,7 @@ VKAPI_ATTR VkResult VKAPI_CALL CreateSamplerYcbcrConversionKHR(
     VkResult result = dev_data->dispatch_table.CreateSamplerYcbcrConversionKHR(device, pCreateInfo, pAllocator, pYcbcrConversion);
     if (VK_SUCCESS == result) {
         std::lock_guard<std::mutex> lock(global_lock);
-        *pYcbcrConversion = WrapNew(dev_data, *pYcbcrConversion);
+        *pYcbcrConversion = WrapNew(*pYcbcrConversion);
     }
     return result;
 }
@@ -3065,8 +3045,8 @@ VKAPI_ATTR void VKAPI_CALL DestroySamplerYcbcrConversionKHR(
     layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(device), layer_data_map);
     std::unique_lock<std::mutex> lock(global_lock);
     uint64_t ycbcrConversion_id = reinterpret_cast<uint64_t &>(ycbcrConversion);
-    ycbcrConversion = (VkSamplerYcbcrConversionKHR)dev_data->unique_id_mapping[ycbcrConversion_id];
-    dev_data->unique_id_mapping.erase(ycbcrConversion_id);
+    ycbcrConversion = (VkSamplerYcbcrConversionKHR)unique_id_mapping[ycbcrConversion_id];
+    unique_id_mapping.erase(ycbcrConversion_id);
     lock.unlock();
     dev_data->dispatch_table.DestroySamplerYcbcrConversionKHR(device, ycbcrConversion, pAllocator);
 
@@ -3086,10 +3066,10 @@ VKAPI_ATTR VkResult VKAPI_CALL BindBufferMemory2KHR(
             for (uint32_t index0 = 0; index0 < bindInfoCount; ++index0) {
                 local_pBindInfos[index0].initialize(&pBindInfos[index0]);
                 if (pBindInfos[index0].buffer) {
-                    local_pBindInfos[index0].buffer = Unwrap(dev_data, pBindInfos[index0].buffer);
+                    local_pBindInfos[index0].buffer = Unwrap(pBindInfos[index0].buffer);
                 }
                 if (pBindInfos[index0].memory) {
-                    local_pBindInfos[index0].memory = Unwrap(dev_data, pBindInfos[index0].memory);
+                    local_pBindInfos[index0].memory = Unwrap(pBindInfos[index0].memory);
                 }
             }
         }
@@ -3114,12 +3094,12 @@ VKAPI_ATTR VkResult VKAPI_CALL BindImageMemory2KHR(
             local_pBindInfos = new safe_VkBindImageMemoryInfoKHR[bindInfoCount];
             for (uint32_t index0 = 0; index0 < bindInfoCount; ++index0) {
                 local_pBindInfos[index0].initialize(&pBindInfos[index0]);
-                local_pBindInfos[index0].pNext = CreateUnwrappedExtensionStructs(dev_data, local_pBindInfos[index0].pNext);
+                local_pBindInfos[index0].pNext = CreateUnwrappedExtensionStructs(local_pBindInfos[index0].pNext);
                 if (pBindInfos[index0].image) {
-                    local_pBindInfos[index0].image = Unwrap(dev_data, pBindInfos[index0].image);
+                    local_pBindInfos[index0].image = Unwrap(pBindInfos[index0].image);
                 }
                 if (pBindInfos[index0].memory) {
-                    local_pBindInfos[index0].memory = Unwrap(dev_data, pBindInfos[index0].memory);
+                    local_pBindInfos[index0].memory = Unwrap(pBindInfos[index0].memory);
                 }
             }
         }
@@ -3156,8 +3136,8 @@ VKAPI_ATTR void VKAPI_CALL CmdDrawIndirectCountAMD(
     layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(commandBuffer), layer_data_map);
     {
         std::lock_guard<std::mutex> lock(global_lock);
-        buffer = Unwrap(dev_data, buffer);
-        countBuffer = Unwrap(dev_data, countBuffer);
+        buffer = Unwrap(buffer);
+        countBuffer = Unwrap(countBuffer);
     }
     dev_data->dispatch_table.CmdDrawIndirectCountAMD(commandBuffer, buffer, offset, countBuffer, countBufferOffset, maxDrawCount, stride);
 
@@ -3175,11 +3155,29 @@ VKAPI_ATTR void VKAPI_CALL CmdDrawIndexedIndirectCountAMD(
     layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(commandBuffer), layer_data_map);
     {
         std::lock_guard<std::mutex> lock(global_lock);
-        buffer = Unwrap(dev_data, buffer);
-        countBuffer = Unwrap(dev_data, countBuffer);
+        buffer = Unwrap(buffer);
+        countBuffer = Unwrap(countBuffer);
     }
     dev_data->dispatch_table.CmdDrawIndexedIndirectCountAMD(commandBuffer, buffer, offset, countBuffer, countBufferOffset, maxDrawCount, stride);
 
+}
+
+VKAPI_ATTR VkResult VKAPI_CALL GetShaderInfoAMD(
+    VkDevice                                    device,
+    VkPipeline                                  pipeline,
+    VkShaderStageFlagBits                       shaderStage,
+    VkShaderInfoTypeAMD                         infoType,
+    size_t*                                     pInfoSize,
+    void*                                       pInfo)
+{
+    layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(device), layer_data_map);
+    {
+        std::lock_guard<std::mutex> lock(global_lock);
+        pipeline = Unwrap(pipeline);
+    }
+    VkResult result = dev_data->dispatch_table.GetShaderInfoAMD(device, pipeline, shaderStage, infoType, pInfoSize, pInfo);
+
+    return result;
 }
 
 #ifdef VK_USE_PLATFORM_WIN32_KHR
@@ -3193,7 +3191,7 @@ VKAPI_ATTR VkResult VKAPI_CALL GetMemoryWin32HandleNV(
     layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(device), layer_data_map);
     {
         std::lock_guard<std::mutex> lock(global_lock);
-        memory = Unwrap(dev_data, memory);
+        memory = Unwrap(memory);
     }
     VkResult result = dev_data->dispatch_table.GetMemoryWin32HandleNV(device, memory, handleType, pHandle);
 
@@ -3209,7 +3207,7 @@ VKAPI_ATTR VkResult VKAPI_CALL GetDeviceGroupSurfacePresentModesKHX(
     layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(device), layer_data_map);
     {
         std::lock_guard<std::mutex> lock(global_lock);
-        surface = Unwrap(dev_data, surface);
+        surface = Unwrap(surface);
     }
     VkResult result = dev_data->dispatch_table.GetDeviceGroupSurfacePresentModesKHX(device, surface, pModes);
 
@@ -3225,7 +3223,7 @@ VKAPI_ATTR VkResult VKAPI_CALL GetPhysicalDevicePresentRectanglesKHX(
     instance_layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(physicalDevice), instance_layer_data_map);
     {
         std::lock_guard<std::mutex> lock(global_lock);
-        surface = Unwrap(dev_data, surface);
+        surface = Unwrap(surface);
     }
     VkResult result = dev_data->dispatch_table.GetPhysicalDevicePresentRectanglesKHX(physicalDevice, surface, pRectCount, pRects);
 
@@ -3244,13 +3242,13 @@ VKAPI_ATTR VkResult VKAPI_CALL AcquireNextImage2KHX(
         if (pAcquireInfo) {
             local_pAcquireInfo = new safe_VkAcquireNextImageInfoKHX(pAcquireInfo);
             if (pAcquireInfo->swapchain) {
-                local_pAcquireInfo->swapchain = Unwrap(dev_data, pAcquireInfo->swapchain);
+                local_pAcquireInfo->swapchain = Unwrap(pAcquireInfo->swapchain);
             }
             if (pAcquireInfo->semaphore) {
-                local_pAcquireInfo->semaphore = Unwrap(dev_data, pAcquireInfo->semaphore);
+                local_pAcquireInfo->semaphore = Unwrap(pAcquireInfo->semaphore);
             }
             if (pAcquireInfo->fence) {
-                local_pAcquireInfo->fence = Unwrap(dev_data, pAcquireInfo->fence);
+                local_pAcquireInfo->fence = Unwrap(pAcquireInfo->fence);
             }
         }
     }
@@ -3273,7 +3271,7 @@ VKAPI_ATTR VkResult VKAPI_CALL CreateViSurfaceNN(
     VkResult result = dev_data->dispatch_table.CreateViSurfaceNN(instance, pCreateInfo, pAllocator, pSurface);
     if (VK_SUCCESS == result) {
         std::lock_guard<std::mutex> lock(global_lock);
-        *pSurface = WrapNew(dev_data, *pSurface);
+        *pSurface = WrapNew(*pSurface);
     }
     return result;
 }
@@ -3290,23 +3288,23 @@ VKAPI_ATTR void VKAPI_CALL CmdProcessCommandsNVX(
         if (pProcessCommandsInfo) {
             local_pProcessCommandsInfo = new safe_VkCmdProcessCommandsInfoNVX(pProcessCommandsInfo);
             if (pProcessCommandsInfo->objectTable) {
-                local_pProcessCommandsInfo->objectTable = Unwrap(dev_data, pProcessCommandsInfo->objectTable);
+                local_pProcessCommandsInfo->objectTable = Unwrap(pProcessCommandsInfo->objectTable);
             }
             if (pProcessCommandsInfo->indirectCommandsLayout) {
-                local_pProcessCommandsInfo->indirectCommandsLayout = Unwrap(dev_data, pProcessCommandsInfo->indirectCommandsLayout);
+                local_pProcessCommandsInfo->indirectCommandsLayout = Unwrap(pProcessCommandsInfo->indirectCommandsLayout);
             }
             if (local_pProcessCommandsInfo->pIndirectCommandsTokens) {
                 for (uint32_t index1 = 0; index1 < local_pProcessCommandsInfo->indirectCommandsTokenCount; ++index1) {
                     if (pProcessCommandsInfo->pIndirectCommandsTokens[index1].buffer) {
-                        local_pProcessCommandsInfo->pIndirectCommandsTokens[index1].buffer = Unwrap(dev_data, pProcessCommandsInfo->pIndirectCommandsTokens[index1].buffer);
+                        local_pProcessCommandsInfo->pIndirectCommandsTokens[index1].buffer = Unwrap(pProcessCommandsInfo->pIndirectCommandsTokens[index1].buffer);
                     }
                 }
             }
             if (pProcessCommandsInfo->sequencesCountBuffer) {
-                local_pProcessCommandsInfo->sequencesCountBuffer = Unwrap(dev_data, pProcessCommandsInfo->sequencesCountBuffer);
+                local_pProcessCommandsInfo->sequencesCountBuffer = Unwrap(pProcessCommandsInfo->sequencesCountBuffer);
             }
             if (pProcessCommandsInfo->sequencesIndexBuffer) {
-                local_pProcessCommandsInfo->sequencesIndexBuffer = Unwrap(dev_data, pProcessCommandsInfo->sequencesIndexBuffer);
+                local_pProcessCommandsInfo->sequencesIndexBuffer = Unwrap(pProcessCommandsInfo->sequencesIndexBuffer);
             }
         }
     }
@@ -3327,10 +3325,10 @@ VKAPI_ATTR void VKAPI_CALL CmdReserveSpaceForCommandsNVX(
         if (pReserveSpaceInfo) {
             local_pReserveSpaceInfo = new safe_VkCmdReserveSpaceForCommandsInfoNVX(pReserveSpaceInfo);
             if (pReserveSpaceInfo->objectTable) {
-                local_pReserveSpaceInfo->objectTable = Unwrap(dev_data, pReserveSpaceInfo->objectTable);
+                local_pReserveSpaceInfo->objectTable = Unwrap(pReserveSpaceInfo->objectTable);
             }
             if (pReserveSpaceInfo->indirectCommandsLayout) {
-                local_pReserveSpaceInfo->indirectCommandsLayout = Unwrap(dev_data, pReserveSpaceInfo->indirectCommandsLayout);
+                local_pReserveSpaceInfo->indirectCommandsLayout = Unwrap(pReserveSpaceInfo->indirectCommandsLayout);
             }
         }
     }
@@ -3350,7 +3348,7 @@ VKAPI_ATTR VkResult VKAPI_CALL CreateIndirectCommandsLayoutNVX(
     VkResult result = dev_data->dispatch_table.CreateIndirectCommandsLayoutNVX(device, pCreateInfo, pAllocator, pIndirectCommandsLayout);
     if (VK_SUCCESS == result) {
         std::lock_guard<std::mutex> lock(global_lock);
-        *pIndirectCommandsLayout = WrapNew(dev_data, *pIndirectCommandsLayout);
+        *pIndirectCommandsLayout = WrapNew(*pIndirectCommandsLayout);
     }
     return result;
 }
@@ -3363,8 +3361,8 @@ VKAPI_ATTR void VKAPI_CALL DestroyIndirectCommandsLayoutNVX(
     layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(device), layer_data_map);
     std::unique_lock<std::mutex> lock(global_lock);
     uint64_t indirectCommandsLayout_id = reinterpret_cast<uint64_t &>(indirectCommandsLayout);
-    indirectCommandsLayout = (VkIndirectCommandsLayoutNVX)dev_data->unique_id_mapping[indirectCommandsLayout_id];
-    dev_data->unique_id_mapping.erase(indirectCommandsLayout_id);
+    indirectCommandsLayout = (VkIndirectCommandsLayoutNVX)unique_id_mapping[indirectCommandsLayout_id];
+    unique_id_mapping.erase(indirectCommandsLayout_id);
     lock.unlock();
     dev_data->dispatch_table.DestroyIndirectCommandsLayoutNVX(device, indirectCommandsLayout, pAllocator);
 
@@ -3380,7 +3378,7 @@ VKAPI_ATTR VkResult VKAPI_CALL CreateObjectTableNVX(
     VkResult result = dev_data->dispatch_table.CreateObjectTableNVX(device, pCreateInfo, pAllocator, pObjectTable);
     if (VK_SUCCESS == result) {
         std::lock_guard<std::mutex> lock(global_lock);
-        *pObjectTable = WrapNew(dev_data, *pObjectTable);
+        *pObjectTable = WrapNew(*pObjectTable);
     }
     return result;
 }
@@ -3393,8 +3391,8 @@ VKAPI_ATTR void VKAPI_CALL DestroyObjectTableNVX(
     layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(device), layer_data_map);
     std::unique_lock<std::mutex> lock(global_lock);
     uint64_t objectTable_id = reinterpret_cast<uint64_t &>(objectTable);
-    objectTable = (VkObjectTableNVX)dev_data->unique_id_mapping[objectTable_id];
-    dev_data->unique_id_mapping.erase(objectTable_id);
+    objectTable = (VkObjectTableNVX)unique_id_mapping[objectTable_id];
+    unique_id_mapping.erase(objectTable_id);
     lock.unlock();
     dev_data->dispatch_table.DestroyObjectTableNVX(device, objectTable, pAllocator);
 
@@ -3410,7 +3408,7 @@ VKAPI_ATTR VkResult VKAPI_CALL RegisterObjectsNVX(
     layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(device), layer_data_map);
     {
         std::lock_guard<std::mutex> lock(global_lock);
-        objectTable = Unwrap(dev_data, objectTable);
+        objectTable = Unwrap(objectTable);
     }
     VkResult result = dev_data->dispatch_table.RegisterObjectsNVX(device, objectTable, objectCount, ppObjectTableEntries, pObjectIndices);
 
@@ -3427,7 +3425,7 @@ VKAPI_ATTR VkResult VKAPI_CALL UnregisterObjectsNVX(
     layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(device), layer_data_map);
     {
         std::lock_guard<std::mutex> lock(global_lock);
-        objectTable = Unwrap(dev_data, objectTable);
+        objectTable = Unwrap(objectTable);
     }
     VkResult result = dev_data->dispatch_table.UnregisterObjectsNVX(device, objectTable, objectCount, pObjectEntryTypes, pObjectIndices);
 
@@ -3441,7 +3439,7 @@ VKAPI_ATTR VkResult VKAPI_CALL ReleaseDisplayEXT(
     instance_layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(physicalDevice), instance_layer_data_map);
     {
         std::lock_guard<std::mutex> lock(global_lock);
-        display = Unwrap(dev_data, display);
+        display = Unwrap(display);
     }
     VkResult result = dev_data->dispatch_table.ReleaseDisplayEXT(physicalDevice, display);
 
@@ -3458,7 +3456,7 @@ VKAPI_ATTR VkResult VKAPI_CALL AcquireXlibDisplayEXT(
     instance_layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(physicalDevice), instance_layer_data_map);
     {
         std::lock_guard<std::mutex> lock(global_lock);
-        display = Unwrap(dev_data, display);
+        display = Unwrap(display);
     }
     VkResult result = dev_data->dispatch_table.AcquireXlibDisplayEXT(physicalDevice, dpy, display);
 
@@ -3478,7 +3476,7 @@ VKAPI_ATTR VkResult VKAPI_CALL GetRandROutputDisplayEXT(
     VkResult result = dev_data->dispatch_table.GetRandROutputDisplayEXT(physicalDevice, dpy, rrOutput, pDisplay);
     if (VK_SUCCESS == result) {
         std::lock_guard<std::mutex> lock(global_lock);
-        *pDisplay = WrapNew(dev_data, *pDisplay);
+        *pDisplay = WrapNew(*pDisplay);
     }
     return result;
 }
@@ -3492,7 +3490,7 @@ VKAPI_ATTR VkResult VKAPI_CALL GetPhysicalDeviceSurfaceCapabilities2EXT(
     instance_layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(physicalDevice), instance_layer_data_map);
     {
         std::lock_guard<std::mutex> lock(global_lock);
-        surface = Unwrap(dev_data, surface);
+        surface = Unwrap(surface);
     }
     VkResult result = dev_data->dispatch_table.GetPhysicalDeviceSurfaceCapabilities2EXT(physicalDevice, surface, pSurfaceCapabilities);
 
@@ -3507,7 +3505,7 @@ VKAPI_ATTR VkResult VKAPI_CALL DisplayPowerControlEXT(
     layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(device), layer_data_map);
     {
         std::lock_guard<std::mutex> lock(global_lock);
-        display = Unwrap(dev_data, display);
+        display = Unwrap(display);
     }
     VkResult result = dev_data->dispatch_table.DisplayPowerControlEXT(device, display, pDisplayPowerInfo);
 
@@ -3524,7 +3522,7 @@ VKAPI_ATTR VkResult VKAPI_CALL RegisterDeviceEventEXT(
     VkResult result = dev_data->dispatch_table.RegisterDeviceEventEXT(device, pDeviceEventInfo, pAllocator, pFence);
     if (VK_SUCCESS == result) {
         std::lock_guard<std::mutex> lock(global_lock);
-        *pFence = WrapNew(dev_data, *pFence);
+        *pFence = WrapNew(*pFence);
     }
     return result;
 }
@@ -3540,7 +3538,7 @@ VKAPI_ATTR VkResult VKAPI_CALL RegisterDisplayEventEXT(
     VkResult result = dev_data->dispatch_table.RegisterDisplayEventEXT(device, display, pDisplayEventInfo, pAllocator, pFence);
     if (VK_SUCCESS == result) {
         std::lock_guard<std::mutex> lock(global_lock);
-        *pFence = WrapNew(dev_data, *pFence);
+        *pFence = WrapNew(*pFence);
     }
     return result;
 }
@@ -3554,7 +3552,7 @@ VKAPI_ATTR VkResult VKAPI_CALL GetSwapchainCounterEXT(
     layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(device), layer_data_map);
     {
         std::lock_guard<std::mutex> lock(global_lock);
-        swapchain = Unwrap(dev_data, swapchain);
+        swapchain = Unwrap(swapchain);
     }
     VkResult result = dev_data->dispatch_table.GetSwapchainCounterEXT(device, swapchain, counter, pCounterValue);
 
@@ -3569,7 +3567,7 @@ VKAPI_ATTR VkResult VKAPI_CALL GetRefreshCycleDurationGOOGLE(
     layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(device), layer_data_map);
     {
         std::lock_guard<std::mutex> lock(global_lock);
-        swapchain = Unwrap(dev_data, swapchain);
+        swapchain = Unwrap(swapchain);
     }
     VkResult result = dev_data->dispatch_table.GetRefreshCycleDurationGOOGLE(device, swapchain, pDisplayTimingProperties);
 
@@ -3585,7 +3583,7 @@ VKAPI_ATTR VkResult VKAPI_CALL GetPastPresentationTimingGOOGLE(
     layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(device), layer_data_map);
     {
         std::lock_guard<std::mutex> lock(global_lock);
-        swapchain = Unwrap(dev_data, swapchain);
+        swapchain = Unwrap(swapchain);
     }
     VkResult result = dev_data->dispatch_table.GetPastPresentationTimingGOOGLE(device, swapchain, pPresentationTimingCount, pPresentationTimings);
 
@@ -3605,7 +3603,7 @@ VKAPI_ATTR void VKAPI_CALL SetHdrMetadataEXT(
         if (pSwapchains) {
             local_pSwapchains = new VkSwapchainKHR[swapchainCount];
             for (uint32_t index0 = 0; index0 < swapchainCount; ++index0) {
-                local_pSwapchains[index0] = Unwrap(dev_data, pSwapchains[index0]);
+                local_pSwapchains[index0] = Unwrap(pSwapchains[index0]);
             }
         }
     }
@@ -3626,7 +3624,7 @@ VKAPI_ATTR VkResult VKAPI_CALL CreateIOSSurfaceMVK(
     VkResult result = dev_data->dispatch_table.CreateIOSSurfaceMVK(instance, pCreateInfo, pAllocator, pSurface);
     if (VK_SUCCESS == result) {
         std::lock_guard<std::mutex> lock(global_lock);
-        *pSurface = WrapNew(dev_data, *pSurface);
+        *pSurface = WrapNew(*pSurface);
     }
     return result;
 }
@@ -3644,7 +3642,7 @@ VKAPI_ATTR VkResult VKAPI_CALL CreateMacOSSurfaceMVK(
     VkResult result = dev_data->dispatch_table.CreateMacOSSurfaceMVK(instance, pCreateInfo, pAllocator, pSurface);
     if (VK_SUCCESS == result) {
         std::lock_guard<std::mutex> lock(global_lock);
-        *pSurface = WrapNew(dev_data, *pSurface);
+        *pSurface = WrapNew(*pSurface);
     }
     return result;
 }
@@ -3660,7 +3658,7 @@ VKAPI_ATTR VkResult VKAPI_CALL CreateValidationCacheEXT(
     VkResult result = dev_data->dispatch_table.CreateValidationCacheEXT(device, pCreateInfo, pAllocator, pValidationCache);
     if (VK_SUCCESS == result) {
         std::lock_guard<std::mutex> lock(global_lock);
-        *pValidationCache = WrapNew(dev_data, *pValidationCache);
+        *pValidationCache = WrapNew(*pValidationCache);
     }
     return result;
 }
@@ -3673,8 +3671,8 @@ VKAPI_ATTR void VKAPI_CALL DestroyValidationCacheEXT(
     layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(device), layer_data_map);
     std::unique_lock<std::mutex> lock(global_lock);
     uint64_t validationCache_id = reinterpret_cast<uint64_t &>(validationCache);
-    validationCache = (VkValidationCacheEXT)dev_data->unique_id_mapping[validationCache_id];
-    dev_data->unique_id_mapping.erase(validationCache_id);
+    validationCache = (VkValidationCacheEXT)unique_id_mapping[validationCache_id];
+    unique_id_mapping.erase(validationCache_id);
     lock.unlock();
     dev_data->dispatch_table.DestroyValidationCacheEXT(device, validationCache, pAllocator);
 
@@ -3690,11 +3688,11 @@ VKAPI_ATTR VkResult VKAPI_CALL MergeValidationCachesEXT(
     VkValidationCacheEXT *local_pSrcCaches = NULL;
     {
         std::lock_guard<std::mutex> lock(global_lock);
-        dstCache = Unwrap(dev_data, dstCache);
+        dstCache = Unwrap(dstCache);
         if (pSrcCaches) {
             local_pSrcCaches = new VkValidationCacheEXT[srcCacheCount];
             for (uint32_t index0 = 0; index0 < srcCacheCount; ++index0) {
-                local_pSrcCaches[index0] = Unwrap(dev_data, pSrcCaches[index0]);
+                local_pSrcCaches[index0] = Unwrap(pSrcCaches[index0]);
             }
         }
     }
@@ -3713,155 +3711,28 @@ VKAPI_ATTR VkResult VKAPI_CALL GetValidationCacheDataEXT(
     layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(device), layer_data_map);
     {
         std::lock_guard<std::mutex> lock(global_lock);
-        validationCache = Unwrap(dev_data, validationCache);
+        validationCache = Unwrap(validationCache);
     }
     VkResult result = dev_data->dispatch_table.GetValidationCacheDataEXT(device, validationCache, pDataSize, pData);
 
     return result;
 }
 
-// Layer Device Extension Whitelist
-static const char *kUniqueObjectsSupportedDeviceExtensions =
-"VK_KHR_swapchain"
-"VK_KHR_display_swapchain"
-"VK_KHR_sampler_mirror_clamp_to_edge"
-"VK_KHR_shader_draw_parameters"
-"VK_KHR_maintenance1"
-"VK_KHR_external_memory"
-#ifdef VK_USE_PLATFORM_WIN32_KHR
-"VK_KHR_external_memory_win32"
-#endif
-"VK_KHR_external_memory_fd"
-#ifdef VK_USE_PLATFORM_WIN32_KHR
-"VK_KHR_win32_keyed_mutex"
-#endif
-"VK_KHR_external_semaphore"
-#ifdef VK_USE_PLATFORM_WIN32_KHR
-"VK_KHR_external_semaphore_win32"
-#endif
-"VK_KHR_external_semaphore_fd"
-"VK_KHR_push_descriptor"
-"VK_KHR_16bit_storage"
-"VK_KHR_incremental_present"
-"VK_KHR_descriptor_update_template"
-"VK_KHR_shared_presentable_image"
-"VK_KHR_external_fence"
-#ifdef VK_USE_PLATFORM_WIN32_KHR
-"VK_KHR_external_fence_win32"
-#endif
-"VK_KHR_external_fence_fd"
-"VK_KHR_maintenance2"
-"VK_KHR_variable_pointers"
-"VK_KHR_dedicated_allocation"
-"VK_KHR_storage_buffer_storage_class"
-"VK_KHR_relaxed_block_layout"
-"VK_KHR_get_memory_requirements2"
-"VK_KHR_image_format_list"
-"VK_KHR_sampler_ycbcr_conversion"
-"VK_KHR_bind_memory2"
-"VK_NV_glsl_shader"
-"VK_EXT_depth_range_unrestricted"
-"VK_IMG_filter_cubic"
-"VK_AMD_rasterization_order"
-"VK_AMD_shader_trinary_minmax"
-"VK_AMD_shader_explicit_vertex_parameter"
-"VK_EXT_debug_marker"
-"VK_AMD_gcn_shader"
-"VK_NV_dedicated_allocation"
-"VK_AMD_draw_indirect_count"
-"VK_AMD_negative_viewport_height"
-"VK_AMD_gpu_shader_half_float"
-"VK_AMD_shader_ballot"
-"VK_AMD_texture_gather_bias_lod"
-"VK_AMD_shader_image_load_store_lod"
-"VK_KHX_multiview"
-"VK_IMG_format_pvrtc"
-"VK_NV_external_memory"
-#ifdef VK_USE_PLATFORM_WIN32_KHR
-"VK_NV_external_memory_win32"
-#endif
-#ifdef VK_USE_PLATFORM_WIN32_KHR
-"VK_NV_win32_keyed_mutex"
-#endif
-"VK_KHX_device_group"
-"VK_EXT_shader_subgroup_ballot"
-"VK_EXT_shader_subgroup_vote"
-"VK_NVX_device_generated_commands"
-"VK_NV_clip_space_w_scaling"
-"VK_EXT_display_control"
-"VK_GOOGLE_display_timing"
-"VK_NV_sample_mask_override_coverage"
-"VK_NV_geometry_shader_passthrough"
-"VK_NV_viewport_array2"
-"VK_NVX_multiview_per_view_attributes"
-"VK_NV_viewport_swizzle"
-"VK_EXT_discard_rectangles"
-"VK_EXT_hdr_metadata"
-"VK_EXT_sampler_filter_minmax"
-"VK_AMD_gpu_shader_int16"
-"VK_AMD_mixed_attachment_samples"
-"VK_AMD_shader_fragment_mask"
-"VK_EXT_shader_stencil_export"
-"VK_EXT_sample_locations"
-"VK_EXT_blend_operation_advanced"
-"VK_NV_fragment_coverage_to_color"
-"VK_NV_framebuffer_mixed_samples"
-"VK_NV_fill_rectangle"
-"VK_EXT_post_depth_coverage"
-"VK_EXT_validation_cache"
-"VK_EXT_shader_viewport_index_layer"
-;
+VKAPI_ATTR void VKAPI_CALL CmdWriteBufferMarkerAMD(
+    VkCommandBuffer                             commandBuffer,
+    VkPipelineStageFlagBits                     pipelineStage,
+    VkBuffer                                    dstBuffer,
+    VkDeviceSize                                dstOffset,
+    uint32_t                                    marker)
+{
+    layer_data *dev_data = GetLayerDataPtr(get_dispatch_key(commandBuffer), layer_data_map);
+    {
+        std::lock_guard<std::mutex> lock(global_lock);
+        dstBuffer = Unwrap(dstBuffer);
+    }
+    dev_data->dispatch_table.CmdWriteBufferMarkerAMD(commandBuffer, pipelineStage, dstBuffer, dstOffset, marker);
 
-
-// Layer Instance Extension Whitelist
-static const char *kUniqueObjectsSupportedInstanceExtensions =
-"VK_KHR_surface"
-"VK_KHR_display"
-#ifdef VK_USE_PLATFORM_XLIB_KHR
-"VK_KHR_xlib_surface"
-#endif
-#ifdef VK_USE_PLATFORM_XCB_KHR
-"VK_KHR_xcb_surface"
-#endif
-#ifdef VK_USE_PLATFORM_WAYLAND_KHR
-"VK_KHR_wayland_surface"
-#endif
-#ifdef VK_USE_PLATFORM_MIR_KHR
-"VK_KHR_mir_surface"
-#endif
-#ifdef VK_USE_PLATFORM_ANDROID_KHR
-"VK_KHR_android_surface"
-#endif
-#ifdef VK_USE_PLATFORM_WIN32_KHR
-"VK_KHR_win32_surface"
-#endif
-"VK_KHR_get_physical_device_properties2"
-"VK_KHR_external_memory_capabilities"
-"VK_KHR_external_semaphore_capabilities"
-"VK_KHR_external_fence_capabilities"
-"VK_KHR_get_surface_capabilities2"
-"VK_EXT_debug_report"
-"VK_NV_external_memory_capabilities"
-"VK_EXT_validation_flags"
-#ifdef VK_USE_PLATFORM_VI_NN
-"VK_NN_vi_surface"
-#endif
-"VK_KHX_device_group_creation"
-"VK_EXT_direct_mode_display"
-#ifdef VK_USE_PLATFORM_XLIB_XRANDR_EXT
-"VK_EXT_acquire_xlib_display"
-#endif
-"VK_EXT_display_surface_counter"
-"VK_EXT_swapchain_colorspace"
-#ifdef VK_USE_PLATFORM_IOS_MVK
-"VK_MVK_ios_surface"
-#endif
-#ifdef VK_USE_PLATFORM_MACOS_MVK
-"VK_MVK_macos_surface"
-#endif
-;
-
-
+}
 // Map of all APIs to be intercepted by this layer
 static const std::unordered_map<std::string, void*> name_to_funcptr_map = {
     {"vkCreateInstance", (void *)CreateInstance},
@@ -3934,8 +3805,8 @@ static const std::unordered_map<std::string, void*> name_to_funcptr_map = {
     {"vkUpdateDescriptorSets", (void*)UpdateDescriptorSets},
     {"vkCreateFramebuffer", (void*)CreateFramebuffer},
     {"vkDestroyFramebuffer", (void*)DestroyFramebuffer},
-    {"vkCreateRenderPass", (void*)CreateRenderPass},
-    {"vkDestroyRenderPass", (void*)DestroyRenderPass},
+    {"vkCreateRenderPass", (void *)CreateRenderPass},
+    {"vkDestroyRenderPass", (void *)DestroyRenderPass},
     {"vkGetRenderAreaGranularity", (void*)GetRenderAreaGranularity},
     {"vkCreateCommandPool", (void*)CreateCommandPool},
     {"vkDestroyCommandPool", (void*)DestroyCommandPool},
@@ -3977,7 +3848,7 @@ static const std::unordered_map<std::string, void*> name_to_funcptr_map = {
     {"vkGetPhysicalDeviceSurfaceFormatsKHR", (void*)GetPhysicalDeviceSurfaceFormatsKHR},
     {"vkGetPhysicalDeviceSurfacePresentModesKHR", (void*)GetPhysicalDeviceSurfacePresentModesKHR},
     {"vkCreateSwapchainKHR", (void *)CreateSwapchainKHR},
-    {"vkDestroySwapchainKHR", (void*)DestroySwapchainKHR},
+    {"vkDestroySwapchainKHR", (void *)DestroySwapchainKHR},
     {"vkGetSwapchainImagesKHR", (void *)GetSwapchainImagesKHR},
     {"vkAcquireNextImageKHR", (void*)AcquireNextImageKHR},
     {"vkQueuePresentKHR", (void *)QueuePresentKHR},
@@ -4042,6 +3913,7 @@ static const std::unordered_map<std::string, void*> name_to_funcptr_map = {
     {"vkDebugMarkerSetObjectNameEXT", (void *)DebugMarkerSetObjectNameEXT},
     {"vkCmdDrawIndirectCountAMD", (void*)CmdDrawIndirectCountAMD},
     {"vkCmdDrawIndexedIndirectCountAMD", (void*)CmdDrawIndexedIndirectCountAMD},
+    {"vkGetShaderInfoAMD", (void*)GetShaderInfoAMD},
 #ifdef VK_USE_PLATFORM_WIN32_KHR
     {"vkGetMemoryWin32HandleNV", (void*)GetMemoryWin32HandleNV},
 #endif
@@ -4084,6 +3956,7 @@ static const std::unordered_map<std::string, void*> name_to_funcptr_map = {
     {"vkDestroyValidationCacheEXT", (void*)DestroyValidationCacheEXT},
     {"vkMergeValidationCachesEXT", (void*)MergeValidationCachesEXT},
     {"vkGetValidationCacheDataEXT", (void*)GetValidationCacheDataEXT},
+    {"vkCmdWriteBufferMarkerAMD", (void*)CmdWriteBufferMarkerAMD},
 };
 
 

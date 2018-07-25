@@ -1,1 +1,1 @@
-INPUT(-lc++_static -lc++abi -landroid_support -lunwind -ldl -latomic)
+INPUT(-lc++_static -lc++abi -landroid_support -lunwind -latomic)

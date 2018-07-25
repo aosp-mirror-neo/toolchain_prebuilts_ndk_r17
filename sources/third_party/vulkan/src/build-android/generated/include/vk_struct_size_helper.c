@@ -25,6 +25,7 @@
  * Author: Courtney Goeltzenleuchter <courtneygo@google.com>
  * Author: Tobin Ehlis <tobine@google.com>
  * Author: Chris Forbes <chrisforbes@google.com>
+ * Author: John Zulauf<jzulauf@lunarg.com>
  *
  ****************************************************************************/
 
@@ -1929,6 +1930,22 @@ size_t vk_size_vktexturelodgatherformatpropertiesamd(const VkTextureLODGatherFor
     return struct_size;
 }
 
+size_t vk_size_vkshaderresourceusageamd(const VkShaderResourceUsageAMD* struct_ptr) { 
+    size_t struct_size = 0;
+    if (struct_ptr) {
+        struct_size = sizeof(VkShaderResourceUsageAMD);
+    }
+    return struct_size;
+}
+
+size_t vk_size_vkshaderstatisticsinfoamd(const VkShaderStatisticsInfoAMD* struct_ptr) { 
+    size_t struct_size = 0;
+    if (struct_ptr) {
+        struct_size = sizeof(VkShaderStatisticsInfoAMD);
+    }
+    return struct_size;
+}
+
 size_t vk_size_vkrenderpassmultiviewcreateinfokhx(const VkRenderPassMultiviewCreateInfoKHX* struct_ptr) { 
     size_t struct_size = 0;
     if (struct_ptr) {
@@ -2436,6 +2453,22 @@ size_t vk_size_vkpipelinediscardrectanglestatecreateinfoext(const VkPipelineDisc
     return struct_size;
 }
 
+size_t vk_size_vkphysicaldeviceconservativerasterizationpropertiesext(const VkPhysicalDeviceConservativeRasterizationPropertiesEXT* struct_ptr) { 
+    size_t struct_size = 0;
+    if (struct_ptr) {
+        struct_size = sizeof(VkPhysicalDeviceConservativeRasterizationPropertiesEXT);
+    }
+    return struct_size;
+}
+
+size_t vk_size_vkpipelinerasterizationconservativestatecreateinfoext(const VkPipelineRasterizationConservativeStateCreateInfoEXT* struct_ptr) { 
+    size_t struct_size = 0;
+    if (struct_ptr) {
+        struct_size = sizeof(VkPipelineRasterizationConservativeStateCreateInfoEXT);
+    }
+    return struct_size;
+}
+
 size_t vk_size_vkxycolorext(const VkXYColorEXT* struct_ptr) { 
     size_t struct_size = 0;
     if (struct_ptr) {
@@ -2617,6 +2650,38 @@ size_t vk_size_vkshadermodulevalidationcachecreateinfoext(const VkShaderModuleVa
     size_t struct_size = 0;
     if (struct_ptr) {
         struct_size = sizeof(VkShaderModuleValidationCacheCreateInfoEXT);
+    }
+    return struct_size;
+}
+
+size_t vk_size_vkdevicequeueglobalprioritycreateinfoext(const VkDeviceQueueGlobalPriorityCreateInfoEXT* struct_ptr) { 
+    size_t struct_size = 0;
+    if (struct_ptr) {
+        struct_size = sizeof(VkDeviceQueueGlobalPriorityCreateInfoEXT);
+    }
+    return struct_size;
+}
+
+size_t vk_size_vkimportmemoryhostpointerinfoext(const VkImportMemoryHostPointerInfoEXT* struct_ptr) { 
+    size_t struct_size = 0;
+    if (struct_ptr) {
+        struct_size = sizeof(VkImportMemoryHostPointerInfoEXT);
+    }
+    return struct_size;
+}
+
+size_t vk_size_vkmemoryhostpointerpropertiesext(const VkMemoryHostPointerPropertiesEXT* struct_ptr) { 
+    size_t struct_size = 0;
+    if (struct_ptr) {
+        struct_size = sizeof(VkMemoryHostPointerPropertiesEXT);
+    }
+    return struct_size;
+}
+
+size_t vk_size_vkphysicaldeviceexternalmemoryhostpropertiesext(const VkPhysicalDeviceExternalMemoryHostPropertiesEXT* struct_ptr) { 
+    size_t struct_size = 0;
+    if (struct_ptr) {
+        struct_size = sizeof(VkPhysicalDeviceExternalMemoryHostPropertiesEXT);
     }
     return struct_size;
 }
@@ -3391,6 +3456,14 @@ size_t get_struct_chain_size(const void* struct_ptr) {
                 struct_size += vk_size_vkpipelinediscardrectanglestatecreateinfoext((VkPipelineDiscardRectangleStateCreateInfoEXT*)pNext);
                 break;
             }
+            case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_CONSERVATIVE_RASTERIZATION_PROPERTIES_EXT: {
+                struct_size += vk_size_vkphysicaldeviceconservativerasterizationpropertiesext((VkPhysicalDeviceConservativeRasterizationPropertiesEXT*)pNext);
+                break;
+            }
+            case VK_STRUCTURE_TYPE_PIPELINE_RASTERIZATION_CONSERVATIVE_STATE_CREATE_INFO_EXT: {
+                struct_size += vk_size_vkpipelinerasterizationconservativestatecreateinfoext((VkPipelineRasterizationConservativeStateCreateInfoEXT*)pNext);
+                break;
+            }
             case VK_STRUCTURE_TYPE_HDR_METADATA_EXT: {
                 struct_size += vk_size_vkhdrmetadataext((VkHdrMetadataEXT*)pNext);
                 break;
@@ -3463,10 +3536,25 @@ size_t get_struct_chain_size(const void* struct_ptr) {
                 struct_size += vk_size_vkshadermodulevalidationcachecreateinfoext((VkShaderModuleValidationCacheCreateInfoEXT*)pNext);
                 break;
             }
+            case VK_STRUCTURE_TYPE_DEVICE_QUEUE_GLOBAL_PRIORITY_CREATE_INFO_EXT: {
+                struct_size += vk_size_vkdevicequeueglobalprioritycreateinfoext((VkDeviceQueueGlobalPriorityCreateInfoEXT*)pNext);
+                break;
+            }
+            case VK_STRUCTURE_TYPE_IMPORT_MEMORY_HOST_POINTER_INFO_EXT: {
+                struct_size += vk_size_vkimportmemoryhostpointerinfoext((VkImportMemoryHostPointerInfoEXT*)pNext);
+                break;
+            }
+            case VK_STRUCTURE_TYPE_MEMORY_HOST_POINTER_PROPERTIES_EXT: {
+                struct_size += vk_size_vkmemoryhostpointerpropertiesext((VkMemoryHostPointerPropertiesEXT*)pNext);
+                break;
+            }
+            case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTERNAL_MEMORY_HOST_PROPERTIES_EXT: {
+                struct_size += vk_size_vkphysicaldeviceexternalmemoryhostpropertiesext((VkPhysicalDeviceExternalMemoryHostPropertiesEXT*)pNext);
+                break;
+            }
             default:
-                assert(0);
                 struct_size += 0;
-        }
+                break;        }
         pNext = (VkApplicationInfo*)pNext->pNext;
     }
     return struct_size;
@@ -3878,6 +3966,10 @@ size_t get_struct_size(const void* struct_ptr) {
         return vk_size_vkphysicaldevicediscardrectanglepropertiesext((VkPhysicalDeviceDiscardRectanglePropertiesEXT*)struct_ptr);
     case VK_STRUCTURE_TYPE_PIPELINE_DISCARD_RECTANGLE_STATE_CREATE_INFO_EXT: 
         return vk_size_vkpipelinediscardrectanglestatecreateinfoext((VkPipelineDiscardRectangleStateCreateInfoEXT*)struct_ptr);
+    case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_CONSERVATIVE_RASTERIZATION_PROPERTIES_EXT: 
+        return vk_size_vkphysicaldeviceconservativerasterizationpropertiesext((VkPhysicalDeviceConservativeRasterizationPropertiesEXT*)struct_ptr);
+    case VK_STRUCTURE_TYPE_PIPELINE_RASTERIZATION_CONSERVATIVE_STATE_CREATE_INFO_EXT: 
+        return vk_size_vkpipelinerasterizationconservativestatecreateinfoext((VkPipelineRasterizationConservativeStateCreateInfoEXT*)struct_ptr);
     case VK_STRUCTURE_TYPE_HDR_METADATA_EXT: 
         return vk_size_vkhdrmetadataext((VkHdrMetadataEXT*)struct_ptr);
 #ifdef VK_USE_PLATFORM_IOS_MVK
@@ -3916,8 +4008,15 @@ size_t get_struct_size(const void* struct_ptr) {
         return vk_size_vkvalidationcachecreateinfoext((VkValidationCacheCreateInfoEXT*)struct_ptr);
     case VK_STRUCTURE_TYPE_SHADER_MODULE_VALIDATION_CACHE_CREATE_INFO_EXT: 
         return vk_size_vkshadermodulevalidationcachecreateinfoext((VkShaderModuleValidationCacheCreateInfoEXT*)struct_ptr);
+    case VK_STRUCTURE_TYPE_DEVICE_QUEUE_GLOBAL_PRIORITY_CREATE_INFO_EXT: 
+        return vk_size_vkdevicequeueglobalprioritycreateinfoext((VkDeviceQueueGlobalPriorityCreateInfoEXT*)struct_ptr);
+    case VK_STRUCTURE_TYPE_IMPORT_MEMORY_HOST_POINTER_INFO_EXT: 
+        return vk_size_vkimportmemoryhostpointerinfoext((VkImportMemoryHostPointerInfoEXT*)struct_ptr);
+    case VK_STRUCTURE_TYPE_MEMORY_HOST_POINTER_PROPERTIES_EXT: 
+        return vk_size_vkmemoryhostpointerpropertiesext((VkMemoryHostPointerPropertiesEXT*)struct_ptr);
+    case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTERNAL_MEMORY_HOST_PROPERTIES_EXT: 
+        return vk_size_vkphysicaldeviceexternalmemoryhostpropertiesext((VkPhysicalDeviceExternalMemoryHostPropertiesEXT*)struct_ptr);
     default:
-        assert(0);
         return(0);
     }
 }
